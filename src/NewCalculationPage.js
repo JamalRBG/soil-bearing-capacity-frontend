@@ -1,0 +1,76 @@
+import { useState } from "react";
+
+function NewCalculationPage() {
+
+  const [formData, setFormData] = useState({
+    gamma: "",
+    cohesion: "",
+    phi: "",
+    width: "",
+    depth: "",
+    footingType: "",
+    method: "",
+    safetyFactor: ""
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleCalculate = () => {
+
+    // Basic validation
+    for (let key in formData) {
+      if (formData[key] === "") {
+        alert("Please fill all fields");
+        return;
+      }
+    }
+
+    console.log("Sending to backend:", formData);
+
+    alert("Calculation request prepared. Check console.");
+  };
+
+  return (
+    <div>
+      <h1>Soil Bearing Capacity Calculator</h1>
+
+      <h2>Soil Parameters</h2>
+      <input name="gamma" placeholder="Unit Weight (γ)" onChange={handleChange} />
+      <input name="cohesion" placeholder="Cohesion (c)" onChange={handleChange} />
+      <input name="phi" placeholder="Friction Angle (φ)" onChange={handleChange} />
+
+      <h2>Foundation Geometry</h2>
+      <input name="width" placeholder="Width (B)" onChange={handleChange} />
+      <input name="depth" placeholder="Depth (Df)" onChange={handleChange} />
+
+      <select name="footingType" onChange={handleChange}>
+        <option value="">Select Footing Type</option>
+        <option value="strip">Strip</option>
+        <option value="square">Square</option>
+        <option value="circular">Circular</option>
+      </select>
+
+      <h2>Calculation Settings</h2>
+      <select name="method" onChange={handleChange}>
+        <option value="">Select Method</option>
+        <option value="terzaghi">Terzaghi</option>
+        <option value="meyerhof">Meyerhof</option>
+        <option value="hansen">Hansen</option>
+      </select>
+
+      <input name="safetyFactor" placeholder="Safety Factor" onChange={handleChange} />
+
+      <br /><br />
+      <button onClick={handleCalculate}>Calculate</button>
+    </div>
+  );
+}
+
+export default NewCalculationPage;
