@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { calculateBearingCapacity } from "./services/calculationService";
 
 function NewCalculationPage() {
 
-  const [formData, setFormData] = useState({
+    const [formData, setFormData] = useState({
+    location: "",
     gamma: "",
     cohesion: "",
     phi: "",
@@ -22,24 +24,29 @@ function NewCalculationPage() {
     }));
   };
 
-  const handleCalculate = () => {
+    const handleCalculate = async () => {
+        try {
+            for (let key in formData) {
+                if (formData[key] === "") {
+                    alert("Please fill all fields");
+                    return;
+                }
+            }
+        
+            const result = await calculateBearingCapacity(formData);
 
-    // Basic validation
-    for (let key in formData) {
-      if (formData[key] === "") {
-        alert("Please fill all fields");
-        return;
-      }
-    }
+            console.log("Result from backend:", result);
+        } catch (error) {
+            alert("Something went wrong.");
+        }
+    };
 
-    console.log("Sending to backend:", formData);
-
-    alert("Calculation request prepared. Check console.");
-  };
 
   return (
     <div>
       <h1>Soil Bearing Capacity Calculator</h1>
+      <h2>Project Information</h2>
+      <input name="location" placeholder="Location" onChange={handleChange} />
 
       <h2>Soil Parameters</h2>
       <input name="gamma" placeholder="Unit Weight (γ)" onChange={handleChange} />
