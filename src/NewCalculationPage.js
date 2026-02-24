@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { calculateBearingCapacity } from "./services/calculationService";
+import { useNavigate } from "react-router-dom";
 
 function NewCalculationPage() {
+   const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
     location: "",
@@ -33,9 +35,10 @@ function NewCalculationPage() {
                 }
             }
         
-            const result = await calculateBearingCapacity(formData);
+          const result = await calculateBearingCapacity(formData);
+           navigate("/results", { state: result });
 
-            console.log("Result from backend:", result);
+            
         } catch (error) {
             alert("Something went wrong.");
         }
