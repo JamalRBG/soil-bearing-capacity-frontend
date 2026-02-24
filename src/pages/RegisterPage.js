@@ -37,7 +37,7 @@ function RegisterPage() {
                     <input
                         type="text"
                         value={username}
-                        onChange={(e) => sertUsername(e.target.value)}
+                        onChange={(e) => setUsername(e.target.value)}
                         required
                     />
                 </div>
