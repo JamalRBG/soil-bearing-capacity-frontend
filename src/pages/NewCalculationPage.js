@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { calculateBearingCapacity } from "./services/calculationService";
+import { calculateBearingCapacity } from "../services/calculationService";
 import { useNavigate } from "react-router-dom";
 
 function NewCalculationPage() {

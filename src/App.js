@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import NewCalculationPage from "./NewCalculationPage";
-import ResultsPage from "./ResultsPage";
+import NewCalculationPage from "./pages/NewCalculationPage";
+import ResultsPage from "./pages/ResultsPage";
 
 function App() {
   return (
