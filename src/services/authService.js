@@ -17,7 +17,7 @@ export const registerUser = async (userData) => {
 };
 
 export const loginUser = async (credentials) => {
-    const response = await(`${API_BASE_URL}/login/`, {
+    const response = await fetch(`${API_BASE_URL}/login/`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

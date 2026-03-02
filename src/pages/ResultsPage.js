@@ -1,8 +1,8 @@
-import { useLocation, useNavigation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function ResultsPage() {
     const location = useLocation();
-    const navigation = useNavigation();
+    const navigate = useNavigate();
 
     const resultData = location.state;
 
@@ -10,7 +10,7 @@ function ResultsPage() {
         return (
             <div>
                 <h2>No Results Available</h2>
-                <button onClick={() => navigation(-1)}>Go Back</button>
+                <button onClick={() => navigate(-1)}>Go Back</button>
                 {/* <button onClick={() => navigation('/')}>Go to Home</button> */}
             </div>
         );
@@ -21,13 +21,13 @@ function ResultsPage() {
             <h1>Calculation Results</h1>
 
             <h3>Ultimate Bearing Capacity:</h3>
-            <p>{resultData.ultimateBearingCapacity} kPa</p>
+            <p>{resultData.ultimate_bearing_capacity} kPa</p>
 
             <h3>Safe Bearing Capacity:</h3>
-            <p>{resultData.safeBearingCapacity} kPa</p>
+            <p>{resultData.safe_bearing_capacity} kPa</p>
 
             <br />
-            <button onClick={() => navigation('/')}>New Calculation</button>
+            <button onClick={() => navigate('/')}>New Calculation</button>
         </div>
     
     );

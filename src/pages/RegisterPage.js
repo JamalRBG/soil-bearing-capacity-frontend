@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { registerUser } from "../services/authService";
+
 
 function RegisterPage() {
     const [username, setUsername] = useState("");
@@ -61,8 +62,10 @@ function RegisterPage() {
                 </div>
                 <button type="submit">Register</button>
             </form>
+            <p>Already have an account? <Link to="/login">Please login</Link></p>
         </div>
     );
+    
 
 }
 export default RegisterPage;
