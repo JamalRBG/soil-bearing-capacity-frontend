@@ -59,12 +59,14 @@ function NewCalculationPage() {
       <h2>Foundation Geometry</h2>
       <input name="width" placeholder="Width (B)" onChange={handleChange} />
       <input name="depth" placeholder="Depth (Df)" onChange={handleChange} />
+      <input name="length" placeholder="Length (L)" onChange={handleChange} />
 
       <select name="footingType" onChange={handleChange}>
         <option value="">Select Footing Type</option>
         <option value="strip">Strip</option>
         <option value="square">Square</option>
         <option value="circular">Circular</option>
+        <option value="rectangular">Rectangular</option>
       </select>
 
       <h2>Calculation Settings</h2>
