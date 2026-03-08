@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getCalculationHistory } from '../services/historyService';
+import { getCalculationHistory,getCalculationDetails  } from '../services/historyService';
 
 function HistoryPage() {
     const navigate = useNavigate();
@@ -24,15 +24,14 @@ function HistoryPage() {
     }, []);
 
     const handleClick = (id) => {
-        navigate(`/history/${id}`);
+        getCalculationDetails(id).then((data) => {
+            console.log("Fetched details:", data);
+        });
     };
 
     if (loading) {
         return <div>Loading...</div>;
     }
-
- 
-    
 
     return (
         <div>
