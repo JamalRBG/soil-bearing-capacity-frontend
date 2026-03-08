@@ -25,3 +25,26 @@ export const getCalculationHistory = async () => {
         throw error;
     }
 };
+
+export const getCalculationDetails = async (id) => {
+    try {
+        const token = localStorage.getItem("authToken");
+        const response = await fetch(`${API_BASE_URL}/${id}/`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Token ${token}`
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch calculation details");
+        }
+
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error("Error fetching calculation details:", error);
+        throw error;
+    }
+};
