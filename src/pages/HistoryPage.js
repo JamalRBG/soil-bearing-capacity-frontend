@@ -20,14 +20,12 @@ function HistoryPage() {
                 setLoading(false);
             }
         };
-        fetchHistory();
-    }, []);
+    fetchHistory();
+}, []);
 
-    const handleClick = (id) => {
-        getCalculationDetails(id).then((data) => {
-            console.log("Fetched details:", data);
-        });
-    };
+const handleClick = (id) => {
+    navigate(`/history/${id}`);
+};
 
     if (loading) {
         return <div>Loading...</div>;
