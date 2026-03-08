@@ -81,6 +81,7 @@ function NewCalculationPage() {
 
       <br /><br />
       <button onClick={handleCalculate}>Calculate</button>
+      <button onClick={() => navigate("/history")}>View History</button>
     </div>
   );
 }
