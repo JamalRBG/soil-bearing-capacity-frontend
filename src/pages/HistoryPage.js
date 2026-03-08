@@ -43,10 +43,12 @@ function HistoryPage() {
                 <ul>
                     {calculations.map((calc) => (
                         <li key={calc.id}>
+
+                             {calc.location} - {calc.method} - {new Date(calc.created_at).toLocaleString()}
                             <button onClick={() => handleClick(calc.id)}>
                                 View Details
                             </button>
-                            <strong>{calc.location}</strong> - {calc.method}
+                           
                         </li>
                     ))}
                 </ul>
