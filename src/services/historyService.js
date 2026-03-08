@@ -29,7 +29,7 @@ export const getCalculationHistory = async () => {
 export const getCalculationDetails = async (id) => {
     try {
         const token = localStorage.getItem("authToken");
-        const response = await fetch(`${API_BASE_URL}/calculations/<uuid:pk>/`, {
+        const response = await fetch(`${API_BASE_URL}/my-calculations/${id}/`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
