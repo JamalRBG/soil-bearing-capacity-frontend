@@ -1,12 +1,12 @@
 // src/services/calculationService.js
 
-const API_BASE_URL = "http://127.0.0.1:8000/api/v1/calculations/my-calculations/";
+const API_BASE_URL = "http://127.0.0.1:8000/api/v1/calculations";
 // Later we will move this to .env
 
 export const getCalculationHistory = async () => {
     try {
         const token = localStorage.getItem("authToken");
-        const response = await fetch(API_BASE_URL, {
+        const response = await fetch(`${API_BASE_URL}/my-calculations/`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
@@ -29,7 +29,7 @@ export const getCalculationHistory = async () => {
 export const getCalculationDetails = async (id) => {
     try {
         const token = localStorage.getItem("authToken");
-        const response = await fetch(`${API_BASE_URL}/${id}/`, {
+        const response = await fetch(`${API_BASE_URL}/calculations/<uuid:pk>/`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
