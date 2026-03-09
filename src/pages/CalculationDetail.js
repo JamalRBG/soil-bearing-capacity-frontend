@@ -1,6 +1,6 @@
 import React , {useEffect, useState} from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { getCalculationDetails } from '../services/historyService';
+import { getCalculationDetails, downloadCalculationPdf } from '../services/historyService';
 
 function CalculationDetail() {
     const { id } = useParams();
@@ -27,6 +27,14 @@ function CalculationDetail() {
         return <div>Loading...</div>;
     }
 
+    const handleDownloadPdf = async () => {
+        try {
+            await downloadCalculationPdf(id);
+        } catch (error) {
+            alert("Failed to download PDF.");
+        }
+    };
+
     return (
         <div>
       <h1>Calculation Details</h1>
@@ -45,12 +53,18 @@ function CalculationDetail() {
       <h3>Results</h3>
       <p><strong>Ultimate Bearing Capacity:</strong> {calculation.ultimate_bearing_capacity}</p>
       <p><strong>Safe Bearing Capacity:</strong> {calculation.safe_bearing_capacity}</p>
-
+      
+    
+        <br />
+      <button onClick={handleDownloadPdf}>
+        Download PDF Report
+      </button>
+      
       <br />
 
       <button onClick={() => navigate("/history")}>
-        Back to History
-      </button>
+        Back to History </button>
+
     </div>
     );
 }
