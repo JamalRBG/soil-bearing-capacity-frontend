@@ -48,3 +48,37 @@ export const getCalculationDetails = async (id) => {
         throw error;
     }
 };
+
+export const downloadCalculationPdf = async (id) => {
+    try {
+        const token = localStorage.getItem("authToken");
+
+        const response = await fetch(`${API_BASE_URL}/my-calculations/${id}/pdf/`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Token ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to download PDF");
+        }
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `calculation_${id}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        window.URL.revokeObjectURL(url);
+    } catch (error) {
+        console.error("Error downloading PDF:", error);
+        throw error;
+    }
+};
