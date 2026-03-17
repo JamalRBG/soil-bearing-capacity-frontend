@@ -20,8 +20,8 @@ function LoginPage() {
             await loginUser(credentials);
             alert("Login successful!");
 
-            // Redirect to calculation page after successful login
-            navigate("/calculate");
+            // Redirect to home page after successful login
+            navigate("/home");
         } catch (error) {
             alert("Login failed. Please check your credentials and try again.");
             console.error("Login Error:", error);
