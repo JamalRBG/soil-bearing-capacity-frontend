@@ -36,3 +36,30 @@ export const loginUser = async (credentials) => {
     return data;
     
 };
+
+export const getCurrentUser = async () => {
+
+    try {
+        const token = localStorage.getItem("authToken");
+
+        const response = await fetch(`${API_BASE_URL}/me/`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch user info");
+        }
+
+        const data = await response.json();
+        return data;
+        
+    }catch (error) {
+        console.error("Error fetching user info:", error);
+        throw error;
+    }
+ 
+};
