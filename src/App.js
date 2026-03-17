@@ -6,6 +6,7 @@ import ResultsPage from "./pages/ResultsPage";
 import HistoryPage from "./pages/HistoryPage";
 import CalculationDetail from "./pages/CalculationDetail";
 import LandingPage from "./pages/LandingPage";
+import HomePage from "./pages/HomePage";
 import Navbar from "./components/Navbar";
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/home" element={<HomePage />} />
         <Route path="/calculate" element={<NewCalculationPage />} />
         <Route path="/results" element={<ResultsPage />} />
         <Route path="/history" element={<HistoryPage />} />
