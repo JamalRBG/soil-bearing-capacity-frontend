@@ -32,7 +32,7 @@ function HomePage() {
         <div>
             <h1>Home Page</h1>
 
-            { user && <p>Welcome, {user.name}!</p> }
+            { user && <p>Welcome, {user.username}!</p> }
             <p>Welcome to the soil Bearing Estimator.</p>
             <p>Choose what you want to do</p>
 
