@@ -12,9 +12,11 @@ function NewCalculationPage() {
     phi: "",
     width: "",
     depth: "",
+    length: "",
     footingType: "",
     method: "",
-    safetyFactor: ""
+    safetyFactor: "",
+    soilCondition: ""
   });
 
   const handleChange = (e) => {
@@ -55,6 +57,11 @@ function NewCalculationPage() {
       <input name="gamma" placeholder="Unit Weight (γ)" onChange={handleChange} />
       <input name="cohesion" placeholder="Cohesion (c)" onChange={handleChange} />
       <input name="phi" placeholder="Friction Angle (φ)" onChange={handleChange} />
+      <select name="soilCondition" onChange={handleChange}>
+        <option value="">Select Soil Condition</option>
+        <option value="dry">Dry</option>
+        <option value="saturated">Saturated</option>
+      </select>
 
       <h2>Foundation Geometry</h2>
       <input name="width" placeholder="Width (B)" onChange={handleChange} />
@@ -75,6 +82,7 @@ function NewCalculationPage() {
         <option value="terzaghi">Terzaghi</option>
         <option value="meyerhof">Meyerhof</option>
         <option value="hansen">Hansen</option>
+        <option value="vesic">Vesic</option>
       </select>
 
       <input name="safetyFactor" placeholder="Safety Factor" onChange={handleChange} />
