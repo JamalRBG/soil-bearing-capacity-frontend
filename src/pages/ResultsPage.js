@@ -27,7 +27,7 @@ function ResultsPage() {
             <p>{resultData.safe_bearing_capacity} kPa</p>
 
             <h3>Build Decision:</h3>
-            <p>{resultData.build_decision} kPa</p>
+            <p>{resultData.builtDecision}</p>
 
 
             <br />
