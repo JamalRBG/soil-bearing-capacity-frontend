@@ -16,7 +16,9 @@ function NewCalculationPage() {
     footingType: "",
     method: "",
     safetyFactor: "",
-    soilCondition: ""
+    soilCondition: "",
+    appliedFoundationPressure: "",
+    
   });
 
   const handleChange = (e) => {
@@ -86,6 +88,7 @@ function NewCalculationPage() {
       </select>
 
       <input name="safetyFactor" placeholder="Safety Factor" onChange={handleChange} />
+      <input name="appliedFoundationPressure" placeholder="Applied Foundation Pressure" onChange={handleChange} />
 
       <br /><br />
       <button onClick={handleCalculate}>Calculate</button>
