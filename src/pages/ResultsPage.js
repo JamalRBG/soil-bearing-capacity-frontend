@@ -26,6 +26,10 @@ function ResultsPage() {
             <h3>Safe Bearing Capacity:</h3>
             <p>{resultData.safe_bearing_capacity} kPa</p>
 
+            <h3>Build Decision:</h3>
+            <p>{resultData.build_decision} kPa</p>
+
+
             <br />
             <button onClick={() => navigate('/')}>New Calculation</button>
         </div>
