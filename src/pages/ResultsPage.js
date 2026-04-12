@@ -29,6 +29,15 @@ function ResultsPage() {
             <h3>Build Decision:</h3>
             <p>{resultData.builtDecision}</p>
 
+            <h3>Selected Layer Number:</h3>
+            <p>{resultData.selected_layer_number ?? "N/A"}</p>
+
+             <h3>Recommended Foundation Depth:</h3>
+            <p>{resultData.recommended_foundation_depth !== undefined
+                ? `${resultData.recommended_foundation_depth}m`
+                : "N/A"}
+
+            </p>
 
             <br />
             <button onClick={() => navigate('/')}>New Calculation</button>
