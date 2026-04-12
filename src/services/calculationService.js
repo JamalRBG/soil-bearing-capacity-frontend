@@ -17,11 +17,11 @@ export const calculateBearingCapacity = async (formData) => {
       body: JSON.stringify(formData)
     });
 
-    if (!response.ok) {
-      throw new Error("Failed to calculate bearing capacity");
-    }
-
     const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error("Backend Validation Error:", data);
+    }
 
     return data;
 
