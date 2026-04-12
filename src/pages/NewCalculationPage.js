@@ -16,7 +16,7 @@ function NewCalculationPage() {
     appliedFoundationPressure: "",
     soil_layers: [
         {
-          layerName: "",
+          layer_number: 1,
           start_depth: "",
           end_depth: "",
           gamma: "",
@@ -58,7 +58,7 @@ function NewCalculationPage() {
       ...prev,
       soil_layers: [
         ...prev.soil_layers, {
-          layer_name: prev.soil_layers.length + 1,
+          layer_number: prev.soil_layers.length + 1,
           start_depth: "",
           end_depth: "",
           gamma: "",
@@ -75,7 +75,7 @@ function NewCalculationPage() {
       .filter((_, i) => i !== index)
       .map((layer, i) => ({
         ...layer,
-        layer_name: i + 1
+        layer_number: i + 1
       }));
     
     setFormData(prev => ({
@@ -137,6 +137,7 @@ function NewCalculationPage() {
         appliedFoundationPressure: Number(formData.appliedFoundationPressure),
         soil_layers: formData.soil_layers.map(layer => ({
           ...layer,
+          layer_number: Number(layer.layer_number),
           start_depth: Number(layer.start_depth),
           end_depth: Number(layer.end_depth),
           gamma: Number(layer.gamma),
@@ -144,6 +145,8 @@ function NewCalculationPage() {
           phi: Number(layer.phi)
         })),
       };
+
+      console.log("Payload to be sent:", payload);
 
       const result = await calculateBearingCapacity(payload);
       navigate("/results", { state: result });
@@ -160,16 +163,6 @@ function NewCalculationPage() {
 
       <h2>Project Information</h2>
       <input name="location" placeholder="Location"  value={formData.location} onChange={handleChange} />
-
-      <h2>Soil Parameters</h2>
-      <input name="gamma" placeholder="Unit Weight (γ)" value={formData.gamma} onChange={handleChange} />
-      <input name="cohesion" placeholder="Cohesion (c)" value={formData.cohesion} onChange={handleChange} />
-      <input name="phi" placeholder="Friction Angle (φ)" value={formData.phi} onChange={handleChange} />
-      <select name="soilCondition" value={formData.soilCondition} onChange={handleChange}>
-        <option value="">Select Soil Condition</option>
-        <option value="dry">Dry</option>
-        <option value="saturated">Saturated</option>
-      </select>
 
       <h2>Foundation Geometry</h2>
       <input name="width" placeholder="Width (B)" value={formData.width} onChange={handleChange} />
@@ -202,7 +195,7 @@ function NewCalculationPage() {
       {formData.soil_layers.map((layer, index) => (
         <div
           key={index}>
-          
+          <h3>Layer {layer.layer_number}</h3>
           <input name="start_depth" placeholder="Start Depth" value={layer.start_depth} onChange={(e) => handleLayerChange(index, e)} />
           <input name="end_depth" placeholder="End Depth" value={layer.end_depth} onChange={(e) => handleLayerChange(index, e)} />
           <input name="gamma" placeholder="Unit Weight (γ)" value={layer.gamma} onChange={(e) => handleLayerChange(index, e)} />
