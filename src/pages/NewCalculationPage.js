@@ -203,13 +203,13 @@ function NewCalculationPage() {
         <div
           key={index}>
           
-          <input name="start_depth" placeholder="Start Depth" value={layer.start_depth} onChange={handleLayerChange} />
-          <input name="end_depth" placeholder="End Depth" value={layer.end_depth} onChange={handleLayerChange} />
-          <input name="gamma" placeholder="Unit Weight (γ)" value={layer.gamma} onChange={handleLayerChange} />
-          <input name="cohesion" placeholder="Cohesion (c)" value={layer.cohesion} onChange={handleLayerChange} />
-          <input name="phi" placeholder="Friction Angle (φ)" value={layer.phi} onChange={handleLayerChange} />
+          <input name="start_depth" placeholder="Start Depth" value={layer.start_depth} onChange={(e) => handleLayerChange(index, e)} />
+          <input name="end_depth" placeholder="End Depth" value={layer.end_depth} onChange={(e) => handleLayerChange(index, e)} />
+          <input name="gamma" placeholder="Unit Weight (γ)" value={layer.gamma} onChange={(e) => handleLayerChange(index, e)} />
+          <input name="cohesion" placeholder="Cohesion (c)" value={layer.cohesion} onChange={(e) => handleLayerChange(index, e)} />
+          <input name="phi" placeholder="Friction Angle (φ)" value={layer.phi} onChange={(e) => handleLayerChange(index, e)} />
 
-          <select name="soil_condition" value={layer.soil_condition} onChange={handleLayerChange}>
+          <select name="soil_condition" value={layer.soil_condition} onChange={(e) => handleLayerChange(index, e)}>
             <option value="">Select Soil Condition</option>
             <option value="dry">Dry</option>
             <option value="saturated">Saturated</option>
