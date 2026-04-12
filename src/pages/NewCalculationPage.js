@@ -201,13 +201,8 @@ function NewCalculationPage() {
 
       {formData.soil_layers.map((layer, index) => (
         <div
-          key={index}
-          style={{
-            border: "1px solid #ccc",
-            padding: "15px",
-            marginBottom: "10px",
-          }}
-        >
+          key={index}>
+          
           <input name="start_depth" placeholder="Start Depth" value={layer.start_depth} onChange={handleLayerChange} />
           <input name="end_depth" placeholder="End Depth" value={layer.end_depth} onChange={handleLayerChange} />
           <input name="gamma" placeholder="Unit Weight (γ)" value={layer.gamma} onChange={handleLayerChange} />
