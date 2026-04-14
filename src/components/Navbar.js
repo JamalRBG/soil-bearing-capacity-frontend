@@ -1,16 +1,62 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import "./Navbar.css";
 
 function Navbar() {
-    return (
-        <nav>
-            <Link to="/home">Home</Link>
-            <Link to="/calculate">Calculate</Link>
-            <Link to="/history">History</Link>
-            <Link to="/login">Login</Link>
-            <Link to="/register">Register</Link>
-        </nav>
-    );
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isActive = (path) => location.pathname === path;
+
+  const handleLogout = () => {
+    localStorage.removeItem("authToken");
+    navigate("/login");
+  };
+
+  return (
+    <nav className="navbar">
+      {/* LEFT: LOGO + TITLE */}
+      <div className="navbar-left">
+        <div className="navbar-logo">◈</div>
+        <div>
+          <h2 className="navbar-title">SoilBearingPro</h2>
+          <p className="navbar-subtitle">Geotechnical Analysis Tool</p>
+        </div>
+      </div>
+
+      {/* CENTER: NAV LINKS */}
+      <div className="navbar-links">
+        <Link
+          to="/home"
+          className={isActive("/home") ? "nav-link active" : "nav-link"}
+        >
+          Home
+        </Link>
+
+        <Link
+          to="/calculate"
+          className={isActive("/calculate") ? "nav-link" : "nav-link"}
+        >
+          Calculator
+        </Link>
+
+        <Link
+          to="/history"
+          className={isActive("/history") ? "nav-link" : "nav-link"}
+        >
+          History
+        </Link>
+      </div>
+
+      {/* RIGHT: USER + LOGOUT */}
+      <div className="navbar-right">
+        <div className="navbar-user">👤</div>
+        <button className="logout-btn" onClick={handleLogout}>
+          ⎋
+        </button>
+      </div>
+    </nav>
+  );
 }
 
 export default Navbar;
