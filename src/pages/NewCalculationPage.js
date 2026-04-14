@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { calculateBearingCapacity } from "../services/calculationService";
 import { useNavigate } from "react-router-dom";
+import FoundationSoilPreview from "../components/FoundationSoilPreview";
 
 function NewCalculationPage() {
    const navigate = useNavigate();
@@ -224,6 +225,15 @@ function NewCalculationPage() {
       </button>
 
       <br /> <br />
+
+
+      <FoundationSoilPreview
+        footingType={formData.footingType}
+        width={formData.width}
+        length={formData.length}
+        depth={formData.depth}
+        soilLayers={formData.soil_layers}
+      />
 
       <button onClick={handleCalculate}>Calculate</button>
       <button onClick={() => navigate("/history")}>View History</button>
