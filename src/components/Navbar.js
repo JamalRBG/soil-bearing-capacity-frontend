@@ -1,12 +1,24 @@
-import React from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { getCurrentUser } from "../services/authService";
 import "./Navbar.css";
 
 function Navbar() {
-  const location = useLocation();
   const navigate = useNavigate();
+  const [user, setUser] = useState(null);
 
-  const isActive = (path) => location.pathname === path;
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const data = await getCurrentUser();
+        setUser(data);
+      } catch (error) {
+        console.error("Failed to fetch current user");
+      }
+    };
+
+    fetchUser();
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("authToken");
@@ -15,45 +27,62 @@ function Navbar() {
 
   return (
     <nav className="navbar">
-      {/* LEFT: LOGO + TITLE */}
-      <div className="navbar-left">
-        <div className="navbar-logo">◈</div>
-        <div>
-          <h2 className="navbar-title">SoilBearingPro</h2>
-          <p className="navbar-subtitle">Geotechnical Analysis Tool</p>
+      <div className="navbar-container">
+        <div className="navbar-top">
+          <div className="navbar-brand" onClick={() => navigate("/home")}>
+            <div className="navbar-logo">◈</div>
+
+            <div className="navbar-brand-text">
+              <h1 className="navbar-title">SoilBearingPro</h1>
+              <p className="navbar-subtitle">Geotechnical Analysis Tool</p>
+            </div>
+          </div>
+
+          <div className="navbar-actions">
+            <div className="navbar-user-pill">
+              <span className="navbar-user-icon">👤</span>
+              <span className="navbar-username">
+                {user ? user.username : "User"}
+              </span>
+            </div>
+
+            <button className="navbar-logout" onClick={handleLogout}>
+              ⎋
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* CENTER: NAV LINKS */}
-      <div className="navbar-links">
-        <Link
-          to="/home"
-          className={isActive("/home") ? "nav-link active" : "nav-link"}
-        >
-          Home
-        </Link>
+        <div className="navbar-bottom">
+          <NavLink
+            to="/home"
+            className={({ isActive }) =>
+              isActive ? "navbar-link active" : "navbar-link"
+            }
+          >
+            <span className="navbar-link-icon">⌂</span>
+            <span>Home</span>
+          </NavLink>
 
-        <Link
-          to="/calculate"
-          className={isActive("/calculate") ? "nav-link" : "nav-link"}
-        >
-          Calculator
-        </Link>
+          <NavLink
+            to="/calculate"
+            className={({ isActive }) =>
+              isActive ? "navbar-link active" : "navbar-link"
+            }
+          >
+            <span className="navbar-link-icon">▦</span>
+            <span>Calculator</span>
+          </NavLink>
 
-        <Link
-          to="/history"
-          className={isActive("/history") ? "nav-link" : "nav-link"}
-        >
-          History
-        </Link>
-      </div>
-
-      {/* RIGHT: USER + LOGOUT */}
-      <div className="navbar-right">
-        <div className="navbar-user">👤</div>
-        <button className="logout-btn" onClick={handleLogout}>
-          ⎋
-        </button>
+          <NavLink
+            to="/history"
+            className={({ isActive }) =>
+              isActive ? "navbar-link active" : "navbar-link"
+            }
+          >
+            <span className="navbar-link-icon">↺</span>
+            <span>History</span>
+          </NavLink>
+        </div>
       </div>
     </nav>
   );
