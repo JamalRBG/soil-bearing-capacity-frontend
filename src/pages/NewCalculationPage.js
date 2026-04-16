@@ -2,6 +2,7 @@ import { useState } from "react";
 import { calculateBearingCapacity } from "../services/calculationService";
 import { useNavigate } from "react-router-dom";
 import FoundationSoilPreview from "../components/FoundationSoilPreview";
+import "./NewCalculationPage.css";
 
 function NewCalculationPage() {
    const navigate = useNavigate();
@@ -159,84 +160,262 @@ function NewCalculationPage() {
       
 
   return (
-    <div>
-      <h1>Soil Bearing Capacity Calculator</h1>
+    <div className="calculation-page">
+      <div className="calculation-container">
+        <section className="calculation-hero">
+          <div>
+            <h1 className="calculation-title">New Calculation</h1>
+            <p className="calculation-subtitle">
+              Enter the project, footing, and soil layer details for analysis
+            </p>
+          </div>
+        </section>
 
-      <h2>Project Information</h2>
-      <input name="location" placeholder="Location"  value={formData.location} onChange={handleChange} />
+        <section className="calculation-form-card">
+          <div className="form-section">
+            <h2 className="form-section-title">Project Information</h2>
 
-      <h2>Foundation Geometry</h2>
-      <input name="width" placeholder="Width (B)" value={formData.width} onChange={handleChange} />
-      <input name="depth" placeholder="Depth (Df)" value={formData.depth} onChange={handleChange} />
-      <input name="length" placeholder="Length (L)" value={formData.length} onChange={handleChange} />
+            <div className="form-grid form-grid-one">
+              <div className="form-group">
+                <label className="form-label">Location</label>
+                <input
+                  className="form-input"
+                  name="location"
+                  placeholder="Enter project location"
+                  value={formData.location}
+                  onChange={handleChange}
+                />
+              </div>
+            </div>
+          </div>
 
-      <select name="footingType" value={formData.footingType} onChange={handleChange}>
-        <option value="">Select Footing Type</option>
-        <option value="strip">Strip</option>
-        <option value="square">Square</option>
-        <option value="circular">Circular</option>
-        <option value="rectangular">Rectangular</option>
-      </select>
+          <div className="form-section">
+            <h2 className="form-section-title">Foundation Geometry</h2>
 
-      <h2>Calculation Settings</h2>
-      <select name="method" value={formData.method} onChange={handleChange}>
+            <div className="form-grid form-grid-two">
+              <div className="form-group">
+                <label className="form-label">Width (B)</label>
+                <input
+                  className="form-input"
+                  name="width"
+                  placeholder="Enter width"
+                  value={formData.width}
+                  onChange={handleChange}
+                />
+              </div>
 
-        <option value="">Select Method</option>
-        <option value="terzaghi">Terzaghi</option>
-        <option value="meyerhof">Meyerhof</option>
-        <option value="hansen">Hansen</option>
-        <option value="vesic">Vesic</option>
-      </select>
+              <div className="form-group">
+                <label className="form-label">Depth (Df)</label>
+                <input
+                  className="form-input"
+                  name="depth"
+                  placeholder="Enter depth"
+                  value={formData.depth}
+                  onChange={handleChange}
+                />
+              </div>
 
-      <input name="safetyFactor" placeholder="Safety Factor" value={formData.safetyFactor} onChange={handleChange} />
-      <input name="appliedFoundationPressure" placeholder="Applied Foundation Pressure" value={formData.appliedFoundationPressure} onChange={handleChange} />
+              <div className="form-group">
+                <label className="form-label">Length (L)</label>
+                <input
+                  className="form-input"
+                  name="length"
+                  placeholder="Enter length"
+                  value={formData.length}
+                  onChange={handleChange}
+                />
+              </div>
 
-      <h2>Soil Layers</h2>
+              <div className="form-group">
+                <label className="form-label">Footing Type</label>
+                <select
+                  className="form-input"
+                  name="footingType"
+                  value={formData.footingType}
+                  onChange={handleChange}
+                >
+                  <option value="">Select footing type</option>
+                  <option value="strip">Strip</option>
+                  <option value="square">Square</option>
+                  <option value="circular">Circular</option>
+                  <option value="rectangular">Rectangular</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
-      {formData.soil_layers.map((layer, index) => (
-        <div
-          key={index}>
-          <h3>Layer {layer.layer_number}</h3>
-          <input name="start_depth" placeholder="Start Depth" value={layer.start_depth} onChange={(e) => handleLayerChange(index, e)} />
-          <input name="end_depth" placeholder="End Depth" value={layer.end_depth} onChange={(e) => handleLayerChange(index, e)} />
-          <input name="gamma" placeholder="Unit Weight (γ)" value={layer.gamma} onChange={(e) => handleLayerChange(index, e)} />
-          <input name="cohesion" placeholder="Cohesion (c)" value={layer.cohesion} onChange={(e) => handleLayerChange(index, e)} />
-          <input name="phi" placeholder="Friction Angle (φ)" value={layer.phi} onChange={(e) => handleLayerChange(index, e)} />
+          <div className="form-section">
+            <h2 className="form-section-title">Calculation Settings</h2>
 
-          <select name="soil_condition" value={layer.soil_condition} onChange={(e) => handleLayerChange(index, e)}>
-            <option value="">Select Soil Condition</option>
-            <option value="dry">Dry</option>
-            <option value="saturated">Saturated</option>
-          </select>
+            <div className="form-grid form-grid-three">
+              <div className="form-group">
+                <label className="form-label">Method</label>
+                <select
+                  className="form-input"
+                  name="method"
+                  value={formData.method}
+                  onChange={handleChange}
+                >
+                  <option value="">Select method</option>
+                  <option value="terzaghi">Terzaghi</option>
+                  <option value="meyerhof">Meyerhof</option>
+                  <option value="hansen">Hansen</option>
+                  <option value="vesic">Vesic</option>
+                </select>
+              </div>
 
-          {formData.soil_layers.length > 1 && (
-            <div>
-              <br />
-              <button type="button" onClick={() => removeSoilLayer(index)}>
-                Remove Layer
+              <div className="form-group">
+                <label className="form-label">Safety Factor</label>
+                <input
+                  className="form-input"
+                  name="safetyFactor"
+                  placeholder="Enter safety factor"
+                  value={formData.safetyFactor}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Applied Foundation Pressure</label>
+                <input
+                  className="form-input"
+                  name="appliedFoundationPressure"
+                  placeholder="Enter applied pressure"
+                  value={formData.appliedFoundationPressure}
+                  onChange={handleChange}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="form-section">
+            <div className="soil-layers-header">
+              <h2 className="form-section-title">Soil Layers</h2>
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={addSoilLayer}
+              >
+                Add Soil Layer
               </button>
             </div>
-          )}
-        </div>
-      ))}
 
-      <button type="button" onClick={addSoilLayer}>
-        Add Soil Layer
-      </button>
+            <div className="soil-layers-list">
+              {formData.soil_layers.map((layer, index) => (
+                <div key={index} className="soil-layer-card">
+                  <div className="soil-layer-top">
+                    <h3 className="soil-layer-title">Layer {layer.layer_number}</h3>
 
-      <br /> <br />
+                    {formData.soil_layers.length > 1 && (
+                      <button
+                        type="button"
+                        className="remove-layer-button"
+                        onClick={() => removeSoilLayer(index)}
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
 
+                  <div className="form-grid form-grid-layer">
+                    <div className="form-group">
+                      <label className="form-label">Start Depth</label>
+                      <input
+                        className="form-input"
+                        name="start_depth"
+                        placeholder="Enter start depth"
+                        value={layer.start_depth}
+                        onChange={(e) => handleLayerChange(index, e)}
+                      />
+                    </div>
 
-      <FoundationSoilPreview
-        footingType={formData.footingType}
-        width={formData.width}
-        length={formData.length}
-        depth={formData.depth}
-        soilLayers={formData.soil_layers}
-      />
+                    <div className="form-group">
+                      <label className="form-label">End Depth</label>
+                      <input
+                        className="form-input"
+                        name="end_depth"
+                        placeholder="Enter end depth"
+                        value={layer.end_depth}
+                        onChange={(e) => handleLayerChange(index, e)}
+                      />
+                    </div>
 
-      <button onClick={handleCalculate}>Calculate</button>
-      <button onClick={() => navigate("/history")}>View History</button>
+                    <div className="form-group">
+                      <label className="form-label">Unit Weight (γ)</label>
+                      <input
+                        className="form-input"
+                        name="gamma"
+                        placeholder="Enter unit weight"
+                        value={layer.gamma}
+                        onChange={(e) => handleLayerChange(index, e)}
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label className="form-label">Cohesion (c)</label>
+                      <input
+                        className="form-input"
+                        name="cohesion"
+                        placeholder="Enter cohesion"
+                        value={layer.cohesion}
+                        onChange={(e) => handleLayerChange(index, e)}
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label className="form-label">Friction Angle (φ)</label>
+                      <input
+                        className="form-input"
+                        name="phi"
+                        placeholder="Enter friction angle"
+                        value={layer.phi}
+                        onChange={(e) => handleLayerChange(index, e)}
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label className="form-label">Soil Condition</label>
+                      <select
+                        className="form-input"
+                        name="soil_condition"
+                        value={layer.soil_condition}
+                        onChange={(e) => handleLayerChange(index, e)}
+                      >
+                        <option value="">Select soil condition</option>
+                        <option value="dry">Dry</option>
+                        <option value="saturated">Saturated</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="form-actions">
+            <button className="primary-button" onClick={handleCalculate}>
+              Calculate
+            </button>
+
+            <button
+              className="secondary-outline-button"
+              onClick={() => navigate("/history")}
+            >
+              View History
+            </button>
+          </div>
+        </section>
+
+        <section className="preview-placeholder">
+          <FoundationSoilPreview
+            footingType={formData.footingType}
+            width={formData.width}
+            length={formData.length}
+            depth={formData.depth}
+            soilLayers={formData.soil_layers}
+          />
+        </section>
+      </div>
     </div>
   );
 }
