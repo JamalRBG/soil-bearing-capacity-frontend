@@ -5,169 +5,101 @@ function FoundationSoilPreview({
   depth,
   soilLayers = [],
 }) {
-  const numericWidth = Number(width) || 0;
-  const numericLength = Number(length) || 0;
   const numericDepth = Number(depth) || 0;
 
   const validLayers = soilLayers
     .map((layer, index) => ({
       ...layer,
-      layer_number: layer.layer_number ?? index + 1,
+      layer_number: index + 1,
       start_depth: Number(layer.start_depth),
       end_depth: Number(layer.end_depth),
     }))
     .filter(
-      (layer) =>
-        !Number.isNaN(layer.start_depth) &&
-        !Number.isNaN(layer.end_depth) &&
-        layer.end_depth > layer.start_depth
-    )
-    .sort((a, b) => a.start_depth - b.start_depth);
+      (l) =>
+        !isNaN(l.start_depth) &&
+        !isNaN(l.end_depth) &&
+        l.end_depth > l.start_depth
+    );
 
   const maxDepth =
     validLayers.length > 0
-      ? Math.max(...validLayers.map((layer) => layer.end_depth), numericDepth + 2)
-      : Math.max(numericDepth + 2, 5);
+      ? Math.max(...validLayers.map((l) => l.end_depth), numericDepth + 2)
+      : numericDepth + 5;
 
-  const chartTop = 40;
-  const chartBottom = 360;
-  const chartHeight = chartBottom - chartTop;
+  const height = 400;
+  const top = 40;
+  const bottom = height - 20;
 
-  const depthToY = (value) => {
-    return chartTop + (value / maxDepth) * chartHeight;
-  };
+  const scaleY = (d) => top + (d / maxDepth) * (bottom - top);
 
-  const getFootingShape = () => {
-    const footingTop = depthToY(numericDepth || 0);
-    const footingHeight = 22;
-
-    switch (footingType) {
-      case "strip":
-        return (
-          <>
-            <rect x="170" y={footingTop} width="160" height={footingHeight} fill="#d9d9d9" stroke="black" />
-            <text x="250" y={footingTop - 8} textAnchor="middle" fontSize="12">
-              Strip Footing
-            </text>
-          </>
-        );
-
-      case "square":
-        return (
-          <>
-            <rect x="195" y={footingTop} width="110" height="110" fill="#d9d9d9" stroke="black" />
-            <text x="250" y={footingTop - 8} textAnchor="middle" fontSize="12">
-              Square Footing
-            </text>
-          </>
-        );
-
-      case "rectangular":
-        return (
-          <>
-            <rect x="180" y={footingTop} width="140" height="70" fill="#d9d9d9" stroke="black" />
-            <text x="250" y={footingTop - 8} textAnchor="middle" fontSize="12">
-              Rectangular Footing
-            </text>
-          </>
-        );
-
-      case "circular":
-        return (
-          <>
-            <circle cx="250" cy={footingTop + 35} r="35" fill="#d9d9d9" stroke="black" />
-            <text x="250" y={footingTop - 8} textAnchor="middle" fontSize="12">
-              Circular Footing
-            </text>
-          </>
-        );
-
-      default:
-        return (
-          <text x="250" y="25" textAnchor="middle" fontSize="13">
-            Select footing type to preview
-          </text>
-        );
-    }
+  const getLayerColor = (condition) => {
+    if (condition === "saturated") return "#dbeafe"; // blue
+    return "#fef3c7"; // dry (sand)
   };
 
   return (
-    <div>
-      <h2>Foundation and Soil Preview</h2>
+    <div style={{ marginTop: "40px" }}>
+      <h2 style={{ marginBottom: "12px" }}>Foundation & Soil Profile</h2>
 
-      <svg width="520" height="400" viewBox="0 0 520 400">
-        <line x1="40" y1={chartTop} x2="480" y2={chartTop} stroke="black" strokeWidth="2" />
-        <text x="45" y={chartTop - 8} fontSize="12">
-          Ground Level
-        </text>
+      <svg width="100%" height={height} style={{ background: "#fff", border: "1px solid #e5e7eb", borderRadius: "12px" }}>
+        
+        {/* Ground Line */}
+        <line x1="0" y1={top} x2="100%" y2={top} stroke="#333" />
+        <text x="10" y={top - 6} fontSize="12">Ground Level</text>
 
-        <line x1="80" y1={chartTop} x2="80" y2={chartBottom} stroke="black" />
-        {Array.from({ length: Math.floor(maxDepth) + 1 }, (_, i) => (
+        {/* Depth Axis */}
+        {[...Array(Math.floor(maxDepth) + 1)].map((_, i) => (
           <g key={i}>
-            <line x1="75" y1={depthToY(i)} x2="85" y2={depthToY(i)} stroke="black" />
-            <text x="45" y={depthToY(i) + 4} fontSize="11">
-              {i} m
+            <line x1="50" y1={scaleY(i)} x2="60" y2={scaleY(i)} stroke="#333" />
+            <text x="10" y={scaleY(i) + 4} fontSize="11">
+              {i}m
             </text>
           </g>
         ))}
 
-        {validLayers.map((layer, index) => {
-          const y = depthToY(layer.start_depth);
-          const height = depthToY(layer.end_depth) - depthToY(layer.start_depth);
+        {/* Soil Layers */}
+        {validLayers.map((layer, i) => {
+          const y = scaleY(layer.start_depth);
+          const h = scaleY(layer.end_depth) - y;
 
           return (
-            <g key={index}>
-              <rect x="120" y={y} width="260" height={height} fill="none" stroke="black" />
-              <text x="130" y={y + 18} fontSize="12">
+            <g key={i}>
+              <rect
+                x="80"
+                y={y}
+                width="70%"
+                height={h}
+                fill={getLayerColor(layer.soil_condition)}
+                stroke="#ccc"
+              />
+              <text x="90" y={y + 16} fontSize="12">
                 Layer {layer.layer_number}
               </text>
-              <text x="130" y={y + 34} fontSize="11">
-                {layer.start_depth}m - {layer.end_depth}m
-              </text>
-              <text x="130" y={y + 50} fontSize="11">
-                {layer.soil_condition || "No condition"}
-              </text>
-              <text x="130" y={y + 66} fontSize="11">
-                γ: {layer.gamma || "-"}, c: {layer.cohesion || "-"}, φ: {layer.phi || "-"}
+              <text x="90" y={y + 32} fontSize="11">
+                {layer.soil_condition}
               </text>
             </g>
           );
         })}
 
+        {/* Footing */}
         {numericDepth > 0 && (
-          <>
-            <line
-              x1="400"
-              y1={chartTop}
-              x2="400"
-              y2={depthToY(numericDepth)}
-              stroke="black"
-              strokeDasharray="4 4"
+          <g>
+            <rect
+              x="40%"
+              y={scaleY(numericDepth)}
+              width="120"
+              height="20"
+              fill="#9ca3af"
             />
-            <text x="408" y={(chartTop + depthToY(numericDepth)) / 2} fontSize="12">
-              Df: {numericDepth} m
+            <text
+              x="40%"
+              y={scaleY(numericDepth) - 5}
+              fontSize="12"
+            >
+              Footing
             </text>
-          </>
-        )}
-
-        {getFootingShape()}
-
-        {numericWidth > 0 && (
-          <text x="250" y="385" textAnchor="middle" fontSize="12">
-            Width: {numericWidth} m
-          </text>
-        )}
-
-        {(footingType === "rectangular" || footingType === "square") && numericLength > 0 && (
-          <text x="250" y="370" textAnchor="middle" fontSize="12">
-            Length: {numericLength} m
-          </text>
-        )}
-
-        {footingType === "circular" && numericWidth > 0 && (
-          <text x="250" y="370" textAnchor="middle" fontSize="12">
-            Diameter: {numericWidth} m
-          </text>
+          </g>
         )}
       </svg>
     </div>
