@@ -291,13 +291,7 @@ function NewCalculationPage() {
           <div className="form-section">
             <div className="soil-layers-header">
               <h2 className="form-section-title">Soil Layers</h2>
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={addSoilLayer}
-              >
-                Add Soil Layer
-              </button>
+              
             </div>
 
             <div className="soil-layers-list">
@@ -393,6 +387,14 @@ function NewCalculationPage() {
           </div>
 
           <div className="form-actions">
+            <button
+                type="button"
+                className="secondary-button"
+                onClick={addSoilLayer}
+              >
+                Add Soil Layer
+            </button>
+            
             <button className="primary-button" onClick={handleCalculate}>
               Calculate
             </button>
