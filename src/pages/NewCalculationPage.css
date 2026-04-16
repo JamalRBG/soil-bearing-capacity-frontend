@@ -194,8 +194,9 @@
 .form-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   margin-top: 32px;
+  flex-wrap: wrap;
 }
 
 .preview-placeholder {
