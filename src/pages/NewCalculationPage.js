@@ -28,7 +28,13 @@ function NewCalculationPage() {
       },
     ],
     
-  });
+    });
+  
+  const isSquareFooting = formData.footingType === "square";
+  const squareDimensionsMatch =
+    formData.width !== "" &&
+    formData.length !== "" &&
+    Number(formData.width) === Number(formData.length);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -116,6 +122,12 @@ function NewCalculationPage() {
         return;
       }
 
+      if (isSquareFooting && Number(width) !== Number(length))
+      {
+        alert("For square footing, width and length must be equal.");
+        return;
+      }
+
       for (let layer of soil_layers) {
         if (
           layer.start_depth === "" ||
@@ -168,6 +180,10 @@ function NewCalculationPage() {
             <p className="calculation-subtitle">
               Enter the project, footing, and soil layer details for analysis
             </p>
+            <p className="unit-note">
+              Use SI units: length/depth in meters (m), unit weight in kN/m³,
+              cohesion in kPa, friction angle in degrees (°), and applied pressure in kPa.
+            </p>
           </div>
         </section>
 
@@ -194,7 +210,7 @@ function NewCalculationPage() {
 
             <div className="form-grid form-grid-two">
               <div className="form-group">
-                <label className="form-label">Width (B)</label>
+                <label className="form-label">Width (B) [m]</label>
                 <input
                   className="form-input"
                   name="width"
@@ -205,7 +221,7 @@ function NewCalculationPage() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Depth (Df)</label>
+                <label className="form-label">Depth (Df) [m]</label>
                 <input
                   className="form-input"
                   name="depth"
@@ -216,7 +232,7 @@ function NewCalculationPage() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Length (L)</label>
+                <label className="form-label">Length (L) [m]</label>
                 <input
                   className="form-input"
                   name="length"
@@ -243,6 +259,34 @@ function NewCalculationPage() {
               </div>
             </div>
           </div>
+          
+          <div>
+           {
+          
+            isSquareFooting && (
+              <div
+                className={`square-footing-note ${
+                  formData.width !== "" && formData.length !== ""
+                  ? squareDimensionsMatch
+                    ? "success"
+                    : "warning"
+                  : ""
+                  }`}
+              >
+                <strong>
+                  Square footing selected:
+                </strong> Width (B) and length (L) must be equal.
+                {formData.width !== "" && formData.length !== "" && (
+                  <span>
+                    {""}
+                    Current values: B = {formData.width} m, L = {formData.length} m,
+                  </span>
+                )}
+              </div>
+            )
+            }
+          </div>
+            
 
           <div className="form-section">
             <h2 className="form-section-title">Calculation Settings</h2>
@@ -313,7 +357,7 @@ function NewCalculationPage() {
 
                   <div className="form-grid form-grid-layer">
                     <div className="form-group">
-                      <label className="form-label">Start Depth</label>
+                      <label className="form-label">Start Depth [m]</label>
                       <input
                         className="form-input"
                         name="start_depth"
@@ -324,7 +368,7 @@ function NewCalculationPage() {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">End Depth</label>
+                      <label className="form-label">End Depth [m]</label>
                       <input
                         className="form-input"
                         name="end_depth"
@@ -335,7 +379,7 @@ function NewCalculationPage() {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Unit Weight (γ)</label>
+                      <label className="form-label">Unit Weight (γ) [kN/m³]</label>
                       <input
                         className="form-input"
                         name="gamma"
@@ -346,7 +390,7 @@ function NewCalculationPage() {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Cohesion (c)</label>
+                      <label className="form-label">Cohesion (c) [kPa]</label>
                       <input
                         className="form-input"
                         name="cohesion"
@@ -357,7 +401,7 @@ function NewCalculationPage() {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Friction Angle (φ)</label>
+                      <label className="form-label">Friction Angle (φ) [°]</label>
                       <input
                         className="form-input"
                         name="phi"
