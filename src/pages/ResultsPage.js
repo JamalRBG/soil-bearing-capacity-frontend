@@ -1,49 +1,89 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import "./ResultsPage.css";
 
 function ResultsPage() {
-    const location = useLocation();
-    const navigate = useNavigate();
+  const location = useLocation();
+  const navigate = useNavigate();
 
-    const resultData = location.state;
+  const resultData = location.state;
 
-    if (!resultData) {
-        return (
-            <div>
-                <h2>No Results Available</h2>
-                <button onClick={() => navigate(-1)}>Go Back</button>
-                {/* <button onClick={() => navigation('/')}>Go to Home</button> */}
-            </div>
-        );
-    }
-
+  if (!resultData) {
     return (
-        <div>
-            <h1>Calculation Results</h1>
-
-            <h3>Ultimate Bearing Capacity:</h3>
-            <p>{resultData.ultimate_bearing_capacity} kPa</p>
-
-            <h3>Safe Bearing Capacity:</h3>
-            <p>{resultData.safe_bearing_capacity} kPa</p>
-
-            <h3>Build Decision:</h3>
-            <p>{resultData.builtDecision}</p>
-
-            <h3>Selected Layer Number:</h3>
-            <p>{resultData.selected_layer_number ?? "N/A"}</p>
-
-             <h3>Recommended Foundation Depth:</h3>
-            <p>{resultData.recommended_foundation_depth !== undefined
-                ? `${resultData.recommended_foundation_depth}m`
-                : "N/A"}
-
-            </p>
-
-            <br />
-            <button onClick={() => navigate('/')}>New Calculation</button>
+      <div className="results-page">
+        <div className="results-container">
+          <h2>No Results Available</h2>
+          <button onClick={() => navigate(-1)}>Go Back</button>
         </div>
-    
+      </div>
     );
-}
-export default ResultsPage;
+  }
 
+  const isSafe = resultData.builtDecision === "Safe to build";
+
+  return (
+    <div className="results-page">
+      <div className="results-container">
+
+        {/* HEADER */}
+        <div className="results-header">
+          <h1>Calculation Results</h1>
+          <p>Review the output of your soil analysis</p>
+        </div>
+
+        {/* DECISION */}
+        <div className={`result-decision ${isSafe ? "safe" : "unsafe"}`}>
+          {resultData.builtDecision}
+        </div>
+
+        {/* RESULTS LIST */}
+        <div className="results-list">
+
+          <div className="result-item">
+            <span>Ultimate Bearing Capacity</span>
+            <strong>{resultData.ultimate_bearing_capacity} kPa</strong>
+          </div>
+
+          <div className="result-item">
+            <span>Safe Bearing Capacity</span>
+            <strong>{resultData.safe_bearing_capacity} kPa</strong>
+          </div>
+
+          <div className="result-item">
+            <span>Selected Layer</span>
+            <strong>{resultData.selected_layer_number ?? "N/A"}</strong>
+          </div>
+
+          <div className="result-item">
+            <span>Recommended Depth</span>
+            <strong>
+              {resultData.recommended_foundation_depth !== undefined
+                ? `${resultData.recommended_foundation_depth} m`
+                : "N/A"}
+            </strong>
+          </div>
+
+        </div>
+
+        {/* ACTIONS */}
+        <div className="results-actions">
+          <button
+            className="primary-button"
+            onClick={() => navigate("/calculate")}
+          >
+            New Calculation
+          </button>
+
+          <button
+            className="secondary-outline-button"
+            onClick={() => navigate("/history")}
+          >
+            View History
+          </button>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+export default ResultsPage;
