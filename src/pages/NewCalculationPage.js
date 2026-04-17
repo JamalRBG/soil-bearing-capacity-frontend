@@ -31,6 +31,13 @@ function NewCalculationPage() {
     });
   
   const isSquareFooting = formData.footingType === "square";
+  const isRectangularFooting = formData.footingType === "rectangular";
+  const isStripFooting = formData.footingType === "strip";
+  const isCircularFooting = formData.footingType === "circular";
+
+  const showLengthField = isSquareFooting || isRectangularFooting;
+  const showDiameterField = isCircularFooting;
+
   const squareDimensionsMatch =
     formData.width !== "" &&
     formData.length !== "" &&
@@ -39,11 +46,23 @@ function NewCalculationPage() {
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData((prev) => {
+      const updated = {
+        ...prev,
+        [name]: value
+      };
+
+      if (name === "footingType") {
+        if (value === "strip") { updated.length = ""; }
+
+        if (value === "circular") { updated.length = ""; }
+
+      }
+      return updated;
+    });
   };
+
+
 
 
   const handleLayerChange = (index, e) => {
@@ -55,17 +74,18 @@ function NewCalculationPage() {
       [name]: value,
     };
 
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       soil_layers: updatedLayers,
     }));
   };
 
   const addSoilLayer = () => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       soil_layers: [
-        ...prev.soil_layers, {
+        ...prev.soil_layers,
+        {
           layer_number: prev.soil_layers.length + 1,
           start_depth: "",
           end_depth: "",
@@ -73,7 +93,7 @@ function NewCalculationPage() {
           cohesion: "",
           phi: "",
           soil_condition: "",
-        }
+        },
       ],
     }));
   };
@@ -86,7 +106,7 @@ function NewCalculationPage() {
         layer_number: i + 1
       }));
     
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       soil_layers: updatedLayers,
     }));
@@ -122,6 +142,12 @@ function NewCalculationPage() {
         return;
       }
 
+      if ((isSquareFooting || isRectangularFooting) && length === "")
+      {
+        alert("Please enter the length.");
+        return;
+      }
+
       if (isSquareFooting && Number(width) !== Number(length))
       {
         alert("For square footing, width and length must be equal.");
@@ -141,12 +167,20 @@ function NewCalculationPage() {
           return;
         }
       }
+      let finalLength = formData.length;
+
+
+      if (isStripFooting)
+      { finalLength = Number(formData.width); }
+
+      if (isCircularFooting)
+      { finalLength = Number(formData.width); }
 
       const payload = {
         ...formData,
         width: Number(formData.width),
         depth: Number(formData.depth),
-        length: Number(formData.length),
+        length: Number(finalLength),
         safetyFactor: Number(formData.safetyFactor),
         appliedFoundationPressure: Number(formData.appliedFoundationPressure),
         soil_layers: formData.soil_layers.map(layer => ({
@@ -231,16 +265,33 @@ function NewCalculationPage() {
                 />
               </div>
 
-              <div className="form-group">
-                <label className="form-label">Length (L) [m]</label>
-                <input
-                  className="form-input"
-                  name="length"
-                  placeholder="Enter length"
-                  value={formData.length}
-                  onChange={handleChange}
-                />
-              </div>
+              {showLengthField && (
+                <div className="form-group">
+                  <label className="form-label">Length (L) [m]</label>
+                  <input
+                    className="form-input"
+                    name="length"
+                    placeholder="Enter length"
+                    value={formData.length}
+                    onChange={handleChange}
+                  />
+                </div>
+              )}
+
+              {showDiameterField && (
+                <div className="form-group">
+                  <label className="form-label">Diamter (D) [m]</label>
+                  <input
+                    type="number"
+                    className="form-input"
+                    name="width"
+                    placeholder="Enter diamter in meters"
+                    value={formData.width}
+                    onchange={handleChange}
+                  />
+                  </div>
+                  )
+              }
 
               <div className="form-group">
                 <label className="form-label">Footing Type</label>
@@ -260,8 +311,7 @@ function NewCalculationPage() {
             </div>
           </div>
           
-          <div>
-           {
+          {
           
             isSquareFooting && (
               <div
@@ -284,8 +334,22 @@ function NewCalculationPage() {
                 )}
               </div>
             )
-            }
-          </div>
+          }
+
+          {isStripFooting && 
+            (
+            <div className="footing-help-note">
+              <strong>Strip footing selected:</strong>Only width and depth are needed on thid form.
+            </div>
+            )}
+          
+          {isCircularFooting && 
+            (
+            <div className="footing-help-note">
+              <strong>Circular footing selected:</strong>Enter the diameter. The system will use it for the calculation payload.
+            </div>
+          )}
+          
             
 
           <div className="form-section">
@@ -456,7 +520,9 @@ function NewCalculationPage() {
           <FoundationSoilPreview
             footingType={formData.footingType}
             width={formData.width}
-            length={formData.length}
+            length={
+              isCircularFooting || isStripFooting ? formData.width : formData.length
+            }
             depth={formData.depth}
             soilLayers={formData.soil_layers}
           />
