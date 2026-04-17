@@ -1,72 +1,133 @@
-import React , {useEffect, useState} from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { getCalculationDetails, downloadCalculationPdf } from '../services/historyService';
+import React, { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import {
+  getCalculationDetails,
+  downloadCalculationPdf,
+} from "../services/historyService";
+import "./CalculationDetail.css";
 
 function CalculationDetail() {
-    const { id } = useParams();
-    const navigate = useNavigate();
+  const { id } = useParams();
+  const navigate = useNavigate();
 
-    const [calculation, setCalculation] = useState(null);
-    const [loading, setLoading] = useState(true);
+  const [calculation, setCalculation] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const fetchDetails = async () => {
-            try {
-                const data = await getCalculationDetails(id);
-                setCalculation(data);
-            } catch (error) {
-                alert("Failed to load calculation details.");
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchDetails();
-    }, [id]);
-
-    if (loading) {
-        return <div>Loading...</div>;
-    }
-
-    const handleDownloadPdf = async () => {
-        try {
-            await downloadCalculationPdf(id);
-        } catch (error) {
-            alert("Failed to download PDF.");
-        }
+  useEffect(() => {
+    const fetchDetails = async () => {
+      try {
+        const data = await getCalculationDetails(id);
+        setCalculation(data);
+      } catch (error) {
+        alert("Failed to load calculation details.");
+      } finally {
+        setLoading(false);
+      }
     };
+    fetchDetails();
+  }, [id]);
 
+  if (loading) {
     return (
-        <div>
-      <h1>Calculation Details</h1>
-
-      <p><strong>Location:</strong> {calculation.location}</p>
-      <p><strong>Method:</strong> {calculation.method}</p>
-      <p><strong>Unit Weight (γ):</strong> {calculation.gamma}</p>
-      <p><strong>Cohesion (c):</strong> {calculation.cohesion}</p>
-      <p><strong>Friction Angle (φ):</strong> {calculation.phi}</p>
-
-      <p><strong>Width:</strong> {calculation.width}</p>
-      <p><strong>Depth:</strong> {calculation.depth}</p>
-
-      <p><strong>Safety Factor:</strong> {calculation.safetyFactor}</p>
-
-      <h3>Results</h3>
-      <p><strong>Ultimate Bearing Capacity:</strong> {calculation.ultimate_bearing_capacity}</p>
-      <p><strong>Safe Bearing Capacity:</strong> {calculation.safe_bearing_capacity}</p>
-      
-    
-        <br />
-      <button onClick={handleDownloadPdf}>
-        Download PDF Report
-      </button>
-      
-      <br />
-
-      <button onClick={() => navigate("/history")}>
-        Back to History </button>
-
-    </div>
+      <div className="detail-page">
+        <div className="detail-container">
+          <p>Loading...</p>
+        </div>
+      </div>
     );
+  }
+
+  const isSafe =
+    calculation.builtDecision?.toLowerCase().includes("safe");
+
+  const handleDownloadPdf = async () => {
+    try {
+      await downloadCalculationPdf(id);
+    } catch (error) {
+      alert("Failed to download PDF.");
+    }
+  };
+
+  return (
+    <div className="detail-page">
+      <div className="detail-container">
+
+        {/* HEADER */}
+        <div className="detail-header">
+          <h1>Calculation Details</h1>
+          <p>Full breakdown of your soil analysis</p>
+        </div>
+
+        {/* BASIC INFO */}
+        <div className="detail-card">
+          <h3>Project Information</h3>
+          <p><strong>Location:</strong> {calculation.location}</p>
+          <p><strong>Method:</strong> {calculation.method}</p>
+          <p><strong>Footing Type:</strong> {calculation.footingType}</p>
+          <p><strong>Width:</strong> {calculation.width}</p>
+          <p><strong>Depth:</strong> {calculation.depth}</p>
+          <p><strong>Length:</strong> {calculation.length ?? "N/A"}</p>
+          <p><strong>Safety Factor:</strong> {calculation.safetyFactor}</p>
+          <p><strong>Applied Pressure:</strong> {calculation.appliedFoundationPressure}</p>
+        </div>
+
+        {/* RESULTS */}
+        <div className="detail-card">
+          <h3>Results</h3>
+
+          <div className={`result-decision ${isSafe ? "safe" : "unsafe"}`}>
+            {calculation.builtDecision}
+          </div>
+
+          <p><strong>Ultimate Bearing Capacity:</strong> {calculation.ultimate_bearing_capacity} kPa</p>
+          <p><strong>Safe Bearing Capacity:</strong> {calculation.safe_bearing_capacity} kPa</p>
+
+          <p><strong>Selected Layer:</strong> {calculation.selected_layer_number ?? "N/A"}</p>
+          <p>
+            <strong>Recommended Depth:</strong>{" "}
+            {calculation.recommended_foundation_depth !== undefined
+              ? `${calculation.recommended_foundation_depth} m`
+              : "N/A"}
+          </p>
+        </div>
+
+        {/* SOIL LAYERS */}
+        <div className="detail-card">
+          <h3>Soil Layers</h3>
+
+          {calculation.soil_layers && calculation.soil_layers.length > 0 ? (
+            calculation.soil_layers.map((layer) => (
+              <div key={layer.id || layer.layer_number} className="layer-item">
+                <p><strong>Layer {layer.layer_number}</strong></p>
+                <p>Depth: {layer.start_depth}m → {layer.end_depth}m</p>
+                <p>γ: {layer.gamma}</p>
+                <p>c: {layer.cohesion}</p>
+                <p>φ: {layer.phi}</p>
+                <p>Condition: {layer.soil_condition}</p>
+              </div>
+            ))
+          ) : (
+            <p>No soil layers available.</p>
+          )}
+        </div>
+
+        {/* ACTIONS */}
+        <div className="detail-actions">
+          <button className="primary-button" onClick={handleDownloadPdf}>
+            Download PDF
+          </button>
+
+          <button
+            className="secondary-outline-button"
+            onClick={() => navigate("/history")}
+          >
+            Back to History
+          </button>
+        </div>
+
+      </div>
+    </div>
+  );
 }
 
 export default CalculationDetail;
