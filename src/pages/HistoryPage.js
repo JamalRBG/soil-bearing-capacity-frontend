@@ -1,58 +1,89 @@
-import React, {useEffect, useState} from 'react';
-import { useNavigate } from 'react-router-dom';
-import { getCalculationHistory,getCalculationDetails  } from '../services/historyService';
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { getCalculationHistory } from "../services/historyService";
+import "./HistoryPage.css";
 
 function HistoryPage() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const [calculations, setCalculations] = useState([]);
-    const [loading, setLoading] = useState(true);
+  const [calculations, setCalculations] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const fetchHistory = async () => {
-            try {
-                const data = await getCalculationHistory();
-                console.log("Fetched history:", data);
-                setCalculations(data);
-            } catch (error) {
-                alert("Failed to load calculation history.");
-            } finally {
-                setLoading(false);
-            }
-        };
+  useEffect(() => {
+    const fetchHistory = async () => {
+      try {
+        const data = await getCalculationHistory();
+        setCalculations(data);
+      } catch (error) {
+        alert("Failed to load calculation history.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
     fetchHistory();
-}, []);
+  }, []);
 
-const handleClick = (id) => {
+  const handleClick = (id) => {
     navigate(`/history/${id}`);
-};
+  };
 
-    if (loading) {
-        return <div>Loading...</div>;
-    }
-
+  if (loading) {
     return (
-        <div>
-            <h1>History Page</h1>
-            {calculations.length === 0 ? (
-                <p>No calculations found.</p>
-            ) : (
-                <ul>
-                    {calculations.map((calc) => (
-                        <li key={calc.id}>
-
-                             {calc.location} - {calc.method} - {new Date(calc.created_at).toLocaleString()}
-                            <button onClick={() => handleClick(calc.id)}>
-                                View Details
-                            </button>
-                           
-                        </li>
-                    ))}
-                </ul>
-            )}
-
+      <div className="history-page">
+        <div className="history-container">
+          <p>Loading...</p>
         </div>
+      </div>
     );
+  }
+
+  return (
+    <div className="history-page">
+      <div className="history-container">
+
+        {/* HEADER */}
+        <div className="history-header">
+          <h1>Calculation History</h1>
+          <p>View and manage your previous analyses</p>
+        </div>
+
+        {/* EMPTY STATE */}
+        {calculations.length === 0 ? (
+          <div className="history-empty">
+            <p>No calculations found.</p>
+            <button onClick={() => navigate("/calculate")}>
+              Start New Calculation
+            </button>
+          </div>
+        ) : (
+          <div className="history-list">
+            {calculations.map((calc) => (
+              <div key={calc.id} className="history-item">
+
+                <div className="history-info">
+                  <p className="history-location">{calc.location}</p>
+                  <p className="history-meta">
+                    {calc.method} •{" "}
+                    {new Date(calc.created_at).toLocaleString()}
+                  </p>
+                </div>
+
+                <button
+                  className="history-button"
+                  onClick={() => handleClick(calc.id)}
+                >
+                  View
+                </button>
+
+              </div>
+            ))}
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
 }
 
 export default HistoryPage;
