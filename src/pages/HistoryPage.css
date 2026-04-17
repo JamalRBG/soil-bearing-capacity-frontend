@@ -1,0 +1,92 @@
+.history-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding-bottom: 40px;
+}
+
+.history-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+
+.history-header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  color: #0b2755;
+}
+
+.history-header p {
+  margin: 0 0 24px;
+  color: #5f7494;
+}
+
+/* EMPTY STATE */
+.history-empty {
+  background: white;
+  border: 1px dashed #dbe7ff;
+  border-radius: 14px;
+  padding: 30px;
+  text-align: center;
+}
+
+.history-empty button {
+  margin-top: 12px;
+  background: #2f66e8;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.history-empty button:hover {
+  background: #2457cf;
+}
+
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+.history-item {
+  background: white;
+  border: 1px solid #dbe7ff;
+  border-radius: 12px;
+  padding: 14px 18px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.history-location {
+  margin: 0;
+  font-weight: 600;
+  color: #0b2755;
+}
+
+.history-meta {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #6b7e99;
+}
+
+
+.history-button {
+  background: #2f66e8;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.history-button:hover {
+  background: #2457cf;
+}
