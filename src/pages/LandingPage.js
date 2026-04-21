@@ -12,12 +12,13 @@ function LandingPage() {
         {/* HERO SECTION */}
         <section className="landing-hero">
           <h1 className="landing-title">
-            Soil Bearing Capacity Estimator
+            SoilBearingPro
           </h1>
 
           <p className="landing-subtitle">
-            A modern engineering tool to analyze soil bearing capacity using
-            established geotechnical methods like Terzaghi, Meyerhof, Hansen, and Vesic.
+            Soil Bearing Capacity Estimator for modern geotechnical analysis 
+            using Terzaghi, Meyerhof, Hansen, and Vesic methods.
+            
           </p>
 
           <div className="landing-actions">
