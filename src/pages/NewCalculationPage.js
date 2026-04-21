@@ -319,9 +319,9 @@ function NewCalculationPage() {
                   <input
                     type="number"
                     className="form-input"
-                    name="width"
+                    name="diameter"
                     placeholder="Enter diamter in meters"
-                    value={formData.width}
+                    value={formData.diameter}
                     onchange={handleChange}
                   />
                   </div>
