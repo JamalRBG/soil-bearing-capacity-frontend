@@ -1,30 +1,80 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import "./LandingPage.css";
 
 function LandingPage() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
+  return (
+    <div className="landing-page">
+      <div className="landing-container">
 
-    return (
-        <div>
-            <h1>Soil Bearing Capacity Estimator</h1>
+        {/* HERO SECTION */}
+        <section className="landing-hero">
+          <h1 className="landing-title">
+            Soil Bearing Capacity Estimator
+          </h1>
 
+          <p className="landing-subtitle">
+            A modern engineering tool to analyze soil bearing capacity using
+            established geotechnical methods like Terzaghi, Meyerhof, Hansen, and Vesic.
+          </p>
+
+          <div className="landing-actions">
+            <button
+              className="primary-button"
+              onClick={() => navigate("/register")}
+            >
+              Get Started
+            </button>
+
+            <button
+              className="secondary-outline-button"
+              onClick={() => navigate("/login")}
+            >
+              Login
+            </button>
+          </div>
+        </section>
+
+        {/* FEATURES SECTION */}
+        <section className="landing-features">
+          <div className="feature-card">
+            <h3>Accurate Calculations</h3>
             <p>
-                A web-based engineering tool that helps civil engineers calculate
-                soil bearing capacity using standard geotechnical methods.
+              Compute soil bearing capacity using industry-standard methods
+              with support for multiple footing types and layered soils.
             </p>
+          </div>
 
+          <div className="feature-card">
+            <h3>Soil Layer Analysis</h3>
             <p>
-                You can perform calculations, view previous calculations,
-                and download reprts as PDF.
+              Model real-world conditions with multiple soil layers,
+              including dry and saturated conditions.
             </p>
+          </div>
 
-            <button onClick={() => navigate('/register')}>Get Started</button>
+          <div className="feature-card">
+            <h3>Save & Track Results</h3>
+            <p>
+              Store previous calculations, review results, and track your
+              engineering decisions over time.
+            </p>
+          </div>
 
-            <button onClick={() => navigate('/login')}>Login</button>
-        </div>
+          <div className="feature-card">
+            <h3>Export Reports</h3>
+            <p>
+              Download professional PDF reports for documentation and
+              project use.
+            </p>
+          </div>
+        </section>
 
-    );
+      </div>
+    </div>
+  );
 }
 
 export default LandingPage;
