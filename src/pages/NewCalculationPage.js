@@ -320,7 +320,7 @@ function NewCalculationPage() {
                     name="diameter"
                     placeholder="Enter diamter in meters"
                     value={formData.diameter}
-                    onchange={handleChange}
+                    onChange={handleChange}
                   />
                   </div>
                   )
