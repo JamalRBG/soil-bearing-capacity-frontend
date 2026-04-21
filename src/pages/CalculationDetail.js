@@ -51,7 +51,6 @@ function CalculationDetail() {
   return (
     <div className="detail-page">
       <div className="detail-container">
-
         {/* HEADER */}
         <div className="detail-header">
           <h1>Calculation Details</h1>
@@ -64,11 +63,25 @@ function CalculationDetail() {
           <p><strong>Location:</strong> {calculation.location}</p>
           <p><strong>Method:</strong> {calculation.method}</p>
           <p><strong>Footing Type:</strong> {calculation.footingType}</p>
-          <p><strong>Width:</strong> {calculation.width}</p>
-          <p><strong>Depth:</strong> {calculation.depth}</p>
-          <p><strong>Length:</strong> {calculation.length ?? "N/A"}</p>
+
+          {calculation.width !== null && calculation.width !== undefined && (
+            <p><strong>Width:</strong> {calculation.width} m</p>
+          )}
+
+          {calculation.length !== null && calculation.length !== undefined && (
+            <p><strong>Length:</strong> {calculation.length} m</p>
+          )}
+
+          {calculation.diameter !== null && calculation.diameter !== undefined && (
+            <p><strong>Diameter:</strong> {calculation.diameter} m</p>
+          )}
+
+          <p><strong>Depth:</strong> {calculation.depth} m</p>
           <p><strong>Safety Factor:</strong> {calculation.safetyFactor}</p>
-          <p><strong>Applied Pressure:</strong> {calculation.appliedFoundationPressure}</p>
+          <p>
+            <strong>Applied Pressure:</strong>{" "}
+            {calculation.appliedFoundationPressure} kPa
+          </p>
         </div>
 
         {/* RESULTS */}
@@ -79,13 +92,23 @@ function CalculationDetail() {
             {calculation.builtDecision}
           </div>
 
-          <p><strong>Ultimate Bearing Capacity:</strong> {calculation.ultimate_bearing_capacity} kPa</p>
-          <p><strong>Safe Bearing Capacity:</strong> {calculation.safe_bearing_capacity} kPa</p>
+          <p>
+            <strong>Ultimate Bearing Capacity:</strong>{" "}
+            {calculation.ultimate_bearing_capacity} kPa
+          </p>
+          <p>
+            <strong>Safe Bearing Capacity:</strong>{" "}
+            {calculation.safe_bearing_capacity} kPa
+          </p>
 
-          <p><strong>Selected Layer:</strong> {calculation.selected_layer_number ?? "N/A"}</p>
+          <p>
+            <strong>Selected Layer:</strong>{" "}
+            {calculation.selected_layer_number ?? "N/A"}
+          </p>
           <p>
             <strong>Recommended Depth:</strong>{" "}
-            {calculation.recommended_foundation_depth !== undefined
+            {calculation.recommended_foundation_depth !== undefined &&
+            calculation.recommended_foundation_depth !== null
               ? `${calculation.recommended_foundation_depth} m`
               : "N/A"}
           </p>
@@ -99,10 +122,10 @@ function CalculationDetail() {
             calculation.soil_layers.map((layer) => (
               <div key={layer.id || layer.layer_number} className="layer-item">
                 <p><strong>Layer {layer.layer_number}</strong></p>
-                <p>Depth: {layer.start_depth}m → {layer.end_depth}m</p>
-                <p>γ: {layer.gamma}</p>
-                <p>c: {layer.cohesion}</p>
-                <p>φ: {layer.phi}</p>
+                <p>Depth: {layer.start_depth} m → {layer.end_depth} m</p>
+                <p>γ: {layer.gamma} kN/m³</p>
+                <p>c: {layer.cohesion} kPa</p>
+                <p>φ: {layer.phi}°</p>
                 <p>Condition: {layer.soil_condition}</p>
               </div>
             ))
@@ -124,7 +147,6 @@ function CalculationDetail() {
             Back to History
           </button>
         </div>
-
       </div>
     </div>
   );
