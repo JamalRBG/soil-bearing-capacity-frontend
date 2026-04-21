@@ -539,10 +539,9 @@ function NewCalculationPage() {
           <FoundationSoilPreview
             footingType={formData.footingType}
             width={formData.width}
-            length={
-              isCircularFooting || isStripFooting ? formData.width : formData.length
-            }
+            length= {formData.length}
             depth={formData.depth}
+            diameter = {formData.diameter}
             soilLayers={formData.soil_layers}
           />
         </section>
