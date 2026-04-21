@@ -137,9 +137,7 @@ function NewCalculationPage() {
 
       if (
         location === "" ||
-        width === "" ||
         depth === "" ||
-        length === "" ||
         footingType === "" ||
         method === "" ||
         safetyFactor === "" ||
