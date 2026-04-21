@@ -238,15 +238,21 @@
   line-height: 1.5;
 }
 
-.square-footing-note {
+.square-footing-note,
+.footing-help-note {
   margin-top: 16px;
   padding: 12px 14px;
   border-radius: 10px;
-  background-color: #fff8e6;
-  border: 1px solid #f2d38b;
   color: #8a6116;
   font-size: 0.95rem;
   line-height: 1.5;
+}
+
+.square-footing-note
+{ background-color: #fff8e6;
+  border: 1px solid #f2d38b;
+  color: #8a6116;
+
 }
 
 .square-footing-note.success {
@@ -259,4 +265,10 @@
   background-color: #fff4f4;
   border: 1px solid #efb0b0;
   color: #b42318;
+}
+
+.footing-help-note {
+  background-color: #f4f7fb;
+  border: 1px solid #d6e0ea;
+  color: #44546a;
 }
