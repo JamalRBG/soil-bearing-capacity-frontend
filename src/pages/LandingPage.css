@@ -19,7 +19,7 @@
 }
 
 .landing-title {
-  font-size: 2.5rem;
+  font-size: 2.8rem;
   font-weight: 700;
   color: #1f2937;
   margin-bottom: 16px;
@@ -31,6 +31,7 @@
   max-width: 700px;
   margin: 0 auto 28px auto;
   line-height: 1.6;
+  margin-top: 10px;
 }
 
 /* BUTTONS */
