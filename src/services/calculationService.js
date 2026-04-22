@@ -1,6 +1,6 @@
 // src/services/calculationService.js
 
-const API_BASE_URL = "http://127.0.0.1:8000/api/v1/calculations";
+const API_BASE_URL = `${process.env.REACT_APP_API_URL}/api/v1/calculations`;
 // Later we will move this to .env
 
 export const calculateBearingCapacity = async (formData) => {
