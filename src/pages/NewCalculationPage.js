@@ -25,7 +25,7 @@ function NewCalculationPage() {
           gamma: "",
           cohesion: "",
           phi: "",
-          soil_condition: "",
+          unit_weight_type: "",
       },
     ],
     
@@ -98,7 +98,7 @@ function NewCalculationPage() {
           gamma: "",
           cohesion: "",
           phi: "",
-          soil_condition: "",
+          unit_weight_type: "",
         },
       ],
     }));
@@ -178,7 +178,7 @@ function NewCalculationPage() {
           layer.gamma === "" ||
           layer.cohesion === "" ||
           layer.phi === "" ||
-          layer.soil_condition === ""
+          layer.unit_weight_type === ""
         ) {
           alert("Please fill in all soil layer fields.");
           return;
@@ -495,16 +495,17 @@ function NewCalculationPage() {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Soil Condition</label>
+                      <label className="form-label">Unit Weight Type</label>
                       <select
                         className="form-input"
-                        name="soil_condition"
-                        value={layer.soil_condition}
+                        name="unit_weight_type"
+                        value={layer.unit_weight_type}
                         onChange={(e) => handleLayerChange(index, e)}
                       >
-                        <option value="">Select soil condition</option>
+                        <option value="">Select unit weight type</option>
                         <option value="dry">Dry</option>
                         <option value="saturated">Saturated</option>
+                        <option value="bulk">Bulk</option>
                       </select>
                     </div>
                   </div>
