@@ -35,7 +35,7 @@ function NewCalculationPage() {
   const isRectangularFooting = formData.footingType === "rectangular";
   const isStripFooting = formData.footingType === "strip";
   const isCircularFooting = formData.footingType === "circular";
-  const isMatFooting = formData.footingType === "mat";
+  const isMatFooting = formData.footingType === "mat_foundation";
 
 
   const squareDimensionsMatch =
@@ -61,7 +61,7 @@ function NewCalculationPage() {
         {
           updated.width = "";
           updated.length = "";
-        } else if (value === "square" || value === "rectangular" || value === "mat")
+        } else if (value === "square" || value === "rectangular" || value === "mat_foundation")
         { updated.diameter = "";; }
 
       }
@@ -268,7 +268,7 @@ function NewCalculationPage() {
                   <option value="square">Square</option>
                   <option value="circular">Circular</option>
                   <option value="rectangular">Rectangular</option>
-                  <option value="mat">Mat Foundation</option>
+                  <option value="mat_foundation">Mat Foundation</option>
                 </select>
               </div>
 
@@ -390,7 +390,7 @@ function NewCalculationPage() {
                   <option value="meyerhof">Meyerhof</option>
                   <option value="hansen">Hansen</option>
                   <option value="vesic">Vesic</option>
-                  <option value="general">General Bearing Capacity</option>
+                  <option value="general_bearing_capacity">General Bearing Capacity</option>
                 </select>
               </div>
 
