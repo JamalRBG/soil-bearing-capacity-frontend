@@ -390,6 +390,7 @@ function NewCalculationPage() {
                   <option value="meyerhof">Meyerhof</option>
                   <option value="hansen">Hansen</option>
                   <option value="vesic">Vesic</option>
+                  <option value="general">General Bearing Capacity</option>
                 </select>
               </div>
 
