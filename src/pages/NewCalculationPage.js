@@ -35,6 +35,7 @@ function NewCalculationPage() {
   const isRectangularFooting = formData.footingType === "rectangular";
   const isStripFooting = formData.footingType === "strip";
   const isCircularFooting = formData.footingType === "circular";
+  const isMatFooting = formData.footingType === "mat";
 
 
   const squareDimensionsMatch =
@@ -60,7 +61,7 @@ function NewCalculationPage() {
         {
           updated.width = "";
           updated.length = "";
-        } else if (value === "square" || value === "rectangular")
+        } else if (value === "square" || value === "rectangular" || value === "mat")
         { updated.diameter = "";; }
 
       }
@@ -147,13 +148,13 @@ function NewCalculationPage() {
         return;
       }
 
-      if ((isStripFooting || isSquareFooting || isRectangularFooting) && width === "")
+      if ((isStripFooting || isSquareFooting || isRectangularFooting || isMatFooting) && width === "")
       {
         alert("Please enter the width."); 
         return;
       }
 
-      if ((isSquareFooting || isRectangularFooting) && length === "")
+      if ((isSquareFooting || isRectangularFooting || isMatFooting) && length === "")
       {
         alert("Please enter the length.");
         return;
@@ -267,6 +268,7 @@ function NewCalculationPage() {
                   <option value="square">Square</option>
                   <option value="circular">Circular</option>
                   <option value="rectangular">Rectangular</option>
+                  <option value="mat">Mat Foundation</option>
                 </select>
               </div>
 
@@ -282,7 +284,7 @@ function NewCalculationPage() {
                 />
               </div>
 
-              {(isStripFooting ||  isSquareFooting || isRectangularFooting) && (
+              {(isStripFooting ||  isSquareFooting || isRectangularFooting || isMatFooting) && (
                 <div className="form-group">
                   <label className="form-label">Width (B) [m]</label>
                   <input
@@ -298,7 +300,7 @@ function NewCalculationPage() {
 
               
 
-              {(isSquareFooting || isRectangularFooting) && (
+              {(isSquareFooting || isRectangularFooting || isMatFooting)  && (
                 <div className="form-group">
                   <label className="form-label">Length (L) [m]</label>
                   <input
