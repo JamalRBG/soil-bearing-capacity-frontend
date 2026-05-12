@@ -102,6 +102,24 @@ function CalculationDetail() {
           </p>
 
           <p>
+            <strong>Nc:</strong>{" "}
+            {calculation.Nc !== undefined && calculation.Nc !== null
+            ? calculation.Nc : "N/A"}
+          </p>
+
+          <p>
+            <strong>Nq:</strong>{" "}
+            {calculation.Nq !== undefined && calculation.Nq !== null
+            ? calculation.Nq : "N/A"}
+          </p>
+
+          <p>
+            <strong>Nγ:</strong>{" "}
+            {calculation.Ngamma !== undefined && calculation.Ngamma !== null
+            ? calculation.Ngamma : "N/A"}
+          </p>
+
+          <p>
             <strong>Selected Layer:</strong>{" "}
             {calculation.selected_layer_number ?? "N/A"}
           </p>
