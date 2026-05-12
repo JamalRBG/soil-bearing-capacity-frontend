@@ -144,7 +144,7 @@ function CalculationDetail() {
                 <p>γ: {layer.gamma} kN/m³</p>
                 <p>c: {layer.cohesion} kPa</p>
                 <p>φ: {layer.phi}°</p>
-                <p>Condition: {layer.soil_condition}</p>
+                <p>Unit Weight Type: {layer.unit_weight_type}</p>
               </div>
             ))
           ) : (
