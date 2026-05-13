@@ -61,6 +61,10 @@ function FoundationSoilPreview({
       return `Circular Footing (D=${numericDiameter || "-"}m)`;
     }
 
+    if (footingType === "mat") {
+      return `Mat Foundation (B=${numericWidth || "-"}m, L=${numericLength || "-"}m)`;
+    }
+
     return "Footing";
   };
 
@@ -133,6 +137,24 @@ function FoundationSoilPreview({
             fill="#9ca3af"
           />
           <text x="34%" y={footingY - 10} fontSize="12">
+            {getFootingLabel()}
+          </text>
+        </g>
+      );
+    }
+
+    if (footingType === "mat") {
+      return (
+        <g>
+          <rect
+            x="30%"
+            y={footingY}
+            width="220"
+            height="18"
+            fill="#9ca3af"
+            rx="4"
+          />
+          <text x="30%" y={footingY - 6} fontSize="12">
             {getFootingLabel()}
           </text>
         </g>
