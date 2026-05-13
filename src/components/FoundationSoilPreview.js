@@ -73,97 +73,154 @@ function FoundationSoilPreview({
 
     const footingY = scaleY(numericDepth);
 
-    if (footingType === "strip") {
+    const renderBlockFooting = ({
+    x,
+    y,
+    topWidth,
+    topHeight,
+    depthOffset,
+    labelX,
+    labelY,
+    }) => {
       return (
-        <g>
-          <rect
-            x="35%"
-            y={footingY}
-            width="180"
-            height="20"
-            fill="#9ca3af"
-            rx="4"
-          />
-          <text x="35%" y={footingY - 6} fontSize="12">
-            {getFootingLabel()}
-          </text>
-        </g>
-      );
-    }
+      <g>
+        {/* Top face */}
+        <polygon
+          points={`
+            ${x},${y}
+            ${x + topWidth},${y}
+            ${x + topWidth + depthOffset},${y + depthOffset}
+            ${x + depthOffset},${y + depthOffset}
+          `}
+          fill="#d1d5db"
+          stroke="#6b7280"
+        />
 
-    if (footingType === "square") {
-      return (
-        <g>
-          <rect
-            x="42%"
-            y={footingY}
-            width="70"
-            height="40"
-            fill="#9ca3af"
-            rx="4"
-          />
-          <text x="32%" y={footingY - 6} fontSize="12">
-            {getFootingLabel()}
-          </text>
-        </g>
-      );
-    }
+        {/* Front face */}
+        <polygon
+          points={`
+            ${x + depthOffset},${y + depthOffset}
+            ${x + topWidth + depthOffset},${y + depthOffset}
+            ${x + topWidth + depthOffset},${y + depthOffset + topHeight}
+            ${x + depthOffset},${y + depthOffset + topHeight}
+          `}
+          fill="#9ca3af"
+          stroke="#6b7280"
+        />
 
-    if (footingType === "rectangular") {
-      return (
-        <g>
-          <rect
-            x="38%"
-            y={footingY}
-            width="120"
-            height="28"
-            fill="#9ca3af"
-            rx="4"
-          />
-          <text x="28%" y={footingY - 6} fontSize="12">
-            {getFootingLabel()}
-          </text>
-        </g>
-      );
-    }
+        {/* Side face */}
+        <polygon
+          points={`
+            ${x + topWidth},${y}
+            ${x + topWidth + depthOffset},${y + depthOffset}
+            ${x + topWidth + depthOffset},${y + depthOffset + topHeight}
+            ${x + topWidth},${y + topHeight}
+          `}
+          fill="#6b7280"
+          stroke="#4b5563"
+        />
 
-    if (footingType === "circular") {
-      return (
-        <g>
-          <circle
-            cx="50%"
-            cy={footingY + 18}
-            r="22"
-            fill="#9ca3af"
-          />
-          <text x="34%" y={footingY - 10} fontSize="12">
-            {getFootingLabel()}
-          </text>
-        </g>
-      );
-    }
-
-    if (footingType === "mat") {
-      return (
-        <g>
-          <rect
-            x="30%"
-            y={footingY}
-            width="220"
-            height="18"
-            fill="#9ca3af"
-            rx="4"
-          />
-          <text x="30%" y={footingY - 6} fontSize="12">
-            {getFootingLabel()}
-          </text>
-        </g>
-      );
-    }
-
-    return null;
+        <text x={labelX} y={labelY} fontSize="12">
+          {getFootingLabel()}
+        </text>
+      </g>
+    );
   };
+    
 
+  if (footingType === "strip") {
+    return renderBlockFooting({
+      x: 210,
+      y: footingY,
+      topWidth: 190,
+      topHeight: 20,
+      depthOffset: 20,
+      labelX: 210,
+      labelY: footingY - 8,
+    });
+  }
+
+  if (footingType === "square") {
+    return renderBlockFooting({
+      x: 260,
+      y: footingY,
+      topWidth: 80,
+      topHeight: 45,
+      depthOffset: 25,
+      labelX: 220,
+      labelY: footingY - 8,
+    });
+  }
+
+  if (footingType === "rectangular") {
+    return renderBlockFooting({
+      x: 235,
+      y: footingY,
+      topWidth: 140,
+      topHeight: 35,
+      depthOffset: 25,
+      labelX: 205,
+      labelY: footingY - 8,
+    });
+  }
+
+  if (footingType === "mat") {
+    return renderBlockFooting({
+      x: 180,
+      y: footingY,
+      topWidth: 260,
+      topHeight: 18,
+      depthOffset: 22,
+      labelX: 180,
+      labelY: footingY - 8,
+    });
+  }
+
+  if (footingType === "circular") {
+    return (
+      <g>
+        {/* Top ellipse */}
+        <ellipse
+          cx="320"
+          cy={footingY}
+          rx="55"
+          ry="18"
+          fill="#d1d5db"
+          stroke="#6b7280"
+        />
+
+        {/* Cylinder body */}
+        <path
+          d={`
+            M 265 ${footingY}
+            L 265 ${footingY + 45}
+            Q 320 ${footingY + 65} 375 ${footingY + 45}
+            L 375 ${footingY}
+          `}
+          fill="#9ca3af"
+          stroke="#6b7280"
+        />
+
+        {/* Bottom ellipse */}
+        <ellipse
+          cx="320"
+          cy={footingY + 45}
+          rx="55"
+          ry="18"
+          fill="#6b7280"
+          stroke="#4b5563"
+        />
+
+        <text x="230" y={footingY - 25} fontSize="12">
+          {getFootingLabel()}
+        </text>
+      </g>
+    );
+  }
+
+  return null;
+};
+  
   return (
     <div style={{ marginTop: "40px" }}>
       <h2 style={{ marginBottom: "12px" }}>Foundation & Soil Profile</h2>
