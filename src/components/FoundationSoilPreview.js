@@ -36,10 +36,13 @@ function FoundationSoilPreview({
 
   const scaleY = (value) => top + (value / maxDepth) * (bottom - top);
 
-  const getLayerColor = (condition) => {
-    if (condition === "saturated") return "#dbeafe";
-    return "#fef3c7";
-  };
+  const getLayerColor = (unitWeightType) => {
+  if (unitWeightType === "saturated") return "#dbeafe";
+  if (unitWeightType === "bulk") return "#dcfce7";
+  if (unitWeightType === "dry") return "#fef3c7";
+
+  return "#f3f4f6";
+};
 
   const getFootingLabel = () => {
     if (footingType === "strip") {
@@ -180,14 +183,14 @@ function FoundationSoilPreview({
                 y={y}
                 width="70%"
                 height={h}
-                fill={getLayerColor(layer.soil_condition)}
+                fill={getLayerColor(layer.unit_weight_type)}
                 stroke="#ccc"
               />
               <text x="90" y={y + 16} fontSize="12">
                 Layer {layer.layer_number}
               </text>
               <text x="90" y={y + 32} fontSize="11">
-                {layer.soil_condition || "unknown"}
+                {layer.unit_weight_type || "unknown"}
               </text>
             </g>
           );
