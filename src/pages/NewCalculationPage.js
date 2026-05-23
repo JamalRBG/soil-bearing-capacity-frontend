@@ -5,9 +5,9 @@ import FoundationSoilPreview from "../components/FoundationSoilPreview";
 import "./NewCalculationPage.css";
 
 function NewCalculationPage() {
-   const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState({
     location: "",
     width: "",
     depth: "",
@@ -18,25 +18,23 @@ function NewCalculationPage() {
     safetyFactor: "",
     appliedFoundationPressure: "",
     soil_layers: [
-        {
-          layer_number: 1,
-          start_depth: "",
-          end_depth: "",
-          gamma: "",
-          cohesion: "",
-          phi: "",
-          unit_weight_type: "",
+      {
+        layer_number: 1,
+        start_depth: "",
+        end_depth: "",
+        gamma: "",
+        cohesion: "",
+        phi: "",
+        unit_weight_type: "",
       },
     ],
-    
-    });
-  
+  });
+
   const isSquareFooting = formData.footingType === "square";
   const isRectangularFooting = formData.footingType === "rectangular";
   const isStripFooting = formData.footingType === "strip";
   const isCircularFooting = formData.footingType === "circular";
   const isMatFooting = formData.footingType === "mat_foundation";
-
 
   const squareDimensionsMatch =
     formData.width !== "" &&
@@ -49,32 +47,32 @@ function NewCalculationPage() {
     setFormData((prev) => {
       const updated = {
         ...prev,
-        [name]: value
+        [name]: value,
       };
 
       if (name === "footingType") {
-        if (value === "strip")
-        {
-          updated.length = ""; 
+        if (value === "strip") {
+          updated.length = "";
           updated.diameter = "";
-        } else if (value === "circular")
-        {
+        } else if (value === "circular") {
           updated.width = "";
           updated.length = "";
-        } else if (value === "square" || value === "rectangular" || value === "mat_foundation")
-        { updated.diameter = "";; }
-
+        } else if (
+          value === "square" ||
+          value === "rectangular" ||
+          value === "mat_foundation"
+        ) {
+          updated.diameter = "";
+        }
       }
+
       return updated;
     });
   };
 
-
-
-
   const handleLayerChange = (index, e) => {
     const { name, value } = e.target;
-    
+
     const updatedLayers = [...formData.soil_layers];
     updatedLayers[index] = {
       ...updatedLayers[index],
@@ -88,6 +86,11 @@ function NewCalculationPage() {
   };
 
   const addSoilLayer = () => {
+    if (formData.soil_layers.length >= 3) {
+      alert("You can only add up to 3 soil layers.");
+      return;
+    }
+
     setFormData((prev) => ({
       ...prev,
       soil_layers: [
@@ -110,16 +113,14 @@ function NewCalculationPage() {
       .filter((_, i) => i !== index)
       .map((layer, i) => ({
         ...layer,
-        layer_number: i + 1
+        layer_number: i + 1,
       }));
-    
+
     setFormData((prev) => ({
       ...prev,
       soil_layers: updatedLayers,
     }));
   };
-        
-
 
   const handleCalculate = async () => {
     try {
@@ -148,27 +149,37 @@ function NewCalculationPage() {
         return;
       }
 
-      if ((isStripFooting || isSquareFooting || isRectangularFooting || isMatFooting) && width === "")
-      {
-        alert("Please enter the width."); 
+      if (
+        (isStripFooting ||
+          isSquareFooting ||
+          isRectangularFooting ||
+          isMatFooting) &&
+        width === ""
+      ) {
+        alert("Please enter the width.");
         return;
       }
 
-      if ((isSquareFooting || isRectangularFooting || isMatFooting) && length === "")
-      {
+      if (
+        (isSquareFooting || isRectangularFooting || isMatFooting) &&
+        length === ""
+      ) {
         alert("Please enter the length.");
         return;
       }
 
-      if (isCircularFooting && diameter === "")
-      {
-        alert("Please enter the diameter."); 
+      if (isCircularFooting && diameter === "") {
+        alert("Please enter the diameter.");
         return;
       }
 
-      if (isSquareFooting && Number(width) !== Number(length))
-      {
+      if (isSquareFooting && Number(width) !== Number(length)) {
         alert("For square footing, width and length must be equal.");
+        return;
+      }
+
+      if (soil_layers.length > 3) {
+        alert("You can only add up to 3 soil layers.");
         return;
       }
 
@@ -184,24 +195,45 @@ function NewCalculationPage() {
           alert("Please fill in all soil layer fields.");
           return;
         }
+
+        if (Number(layer.end_depth) <= Number(layer.start_depth)) {
+          alert(
+            `Layer ${layer.layer_number}: End depth must be greater than start depth.`
+          );
+          return;
+        }
+      }
+
+      for (let i = 1; i < soil_layers.length; i++) {
+        if (
+          Number(soil_layers[i].start_depth) !==
+          Number(soil_layers[i - 1].end_depth)
+        ) {
+          alert(
+            `Layer ${soil_layers[i].layer_number} must start where Layer ${
+              soil_layers[i].layer_number - 1
+            } ends.`
+          );
+          return;
+        }
       }
 
       const payload = {
         ...formData,
         width: width === "" ? null : Number(width),
-        depth: Number(formData.depth),
+        depth: Number(depth),
         length: length === "" ? null : Number(length),
         diameter: diameter === "" ? null : Number(diameter),
-        safetyFactor: Number(formData.safetyFactor),
-        appliedFoundationPressure: Number(formData.appliedFoundationPressure),
-        soil_layers: formData.soil_layers.map(layer => ({
+        safetyFactor: Number(safetyFactor),
+        appliedFoundationPressure: Number(appliedFoundationPressure),
+        soil_layers: soil_layers.map((layer) => ({
           ...layer,
           layer_number: Number(layer.layer_number),
           start_depth: Number(layer.start_depth),
           end_depth: Number(layer.end_depth),
           gamma: Number(layer.gamma),
           cohesion: Number(layer.cohesion),
-          phi: Number(layer.phi)
+          phi: Number(layer.phi),
         })),
       };
 
@@ -214,7 +246,6 @@ function NewCalculationPage() {
       alert("Something went wrong");
     }
   };
-      
 
   return (
     <div className="calculation-page">
@@ -227,7 +258,8 @@ function NewCalculationPage() {
             </p>
             <p className="unit-note">
               Use SI units: length/depth in meters (m), unit weight in kN/m³,
-              cohesion in kPa, friction angle in degrees (°), and applied pressure in kPa.
+              cohesion in kPa, friction angle in degrees (°), and applied
+              pressure in kPa.
             </p>
           </div>
         </section>
@@ -254,7 +286,6 @@ function NewCalculationPage() {
             <h2 className="form-section-title">Foundation Geometry</h2>
 
             <div className="form-grid form-grid-two">
-
               <div className="form-group">
                 <label className="form-label">Footing Type</label>
                 <select
@@ -275,7 +306,7 @@ function NewCalculationPage() {
               <div className="form-group">
                 <label className="form-label">Depth (Df) [m]</label>
                 <input
-                  type = "number"
+                  type="number"
                   className="form-input"
                   name="depth"
                   placeholder="Enter depth"
@@ -284,7 +315,10 @@ function NewCalculationPage() {
                 />
               </div>
 
-              {(isStripFooting ||  isSquareFooting || isRectangularFooting || isMatFooting) && (
+              {(isStripFooting ||
+                isSquareFooting ||
+                isRectangularFooting ||
+                isMatFooting) && (
                 <div className="form-group">
                   <label className="form-label">Width (B) [m]</label>
                   <input
@@ -298,12 +332,11 @@ function NewCalculationPage() {
                 </div>
               )}
 
-              
-
-              {(isSquareFooting || isRectangularFooting || isMatFooting)  && (
+              {(isSquareFooting || isRectangularFooting || isMatFooting) && (
                 <div className="form-group">
                   <label className="form-label">Length (L) [m]</label>
                   <input
+                    type="number"
                     className="form-input"
                     name="length"
                     placeholder="Enter length"
@@ -315,63 +348,55 @@ function NewCalculationPage() {
 
               {isCircularFooting && (
                 <div className="form-group">
-                  <label className="form-label">Diamter (D) [m]</label>
+                  <label className="form-label">Diameter (D) [m]</label>
                   <input
                     type="number"
                     className="form-input"
                     name="diameter"
-                    placeholder="Enter diamter in meters"
+                    placeholder="Enter diameter in meters"
                     value={formData.diameter}
                     onChange={handleChange}
                   />
-                  </div>
-                  )
-              }
-
-              
+                </div>
+              )}
             </div>
           </div>
-          
-          {
-          
-            isSquareFooting && (
-              <div
-                className={`square-footing-note ${
-                  formData.width !== "" && formData.length !== ""
+
+          {isSquareFooting && (
+            <div
+              className={`square-footing-note ${
+                formData.width !== "" && formData.length !== ""
                   ? squareDimensionsMatch
                     ? "success"
                     : "warning"
                   : ""
-                  }`}
-              >
-                <strong>
-                  Square footing selected:
-                </strong> Width (B) and length (L) must be equal.
-                {formData.width !== "" && formData.length !== "" && (
-                  <span>
-                    {""}
-                    Current values: B = {formData.width} m, L = {formData.length} m,
-                  </span>
-                )}
-              </div>
-            )
-          }
-
-          {isStripFooting && 
-            (
-            <div className="footing-help-note">
-              <strong>Strip footing selected:</strong>Only width and depth are required.
-            </div>
-            )}
-          
-          {isCircularFooting && 
-            (
-            <div className="footing-help-note">
-              <strong>Circular footing selected:</strong>Enter the diameter. Only diameter and depth are required.
+              }`}
+            >
+              <strong>Square footing selected:</strong> Width (B) and length
+              (L) must be equal.
+              {formData.width !== "" && formData.length !== "" && (
+                <span>
+                  {" "}
+                  Current values: B = {formData.width} m, L ={" "}
+                  {formData.length} m.
+                </span>
+              )}
             </div>
           )}
-          
-            
+
+          {isStripFooting && (
+            <div className="footing-help-note">
+              <strong>Strip footing selected:</strong> Only width and depth are
+              required.
+            </div>
+          )}
+
+          {isCircularFooting && (
+            <div className="footing-help-note">
+              <strong>Circular footing selected:</strong> Enter the diameter.
+              Only diameter and depth are required.
+            </div>
+          )}
 
           <div className="form-section">
             <h2 className="form-section-title">Calculation Settings</h2>
@@ -390,13 +415,16 @@ function NewCalculationPage() {
                   <option value="meyerhof">Meyerhof</option>
                   <option value="hansen">Hansen</option>
                   <option value="vesic">Vesic</option>
-                  <option value="general_bearing_capacity">General Bearing Capacity</option>
+                  <option value="general_bearing_capacity">
+                    General Bearing Capacity
+                  </option>
                 </select>
               </div>
 
               <div className="form-group">
                 <label className="form-label">Safety Factor</label>
                 <input
+                  type="number"
                   className="form-input"
                   name="safetyFactor"
                   placeholder="Enter safety factor"
@@ -406,8 +434,11 @@ function NewCalculationPage() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Applied Foundation Pressure</label>
+                <label className="form-label">
+                  Applied Foundation Pressure [kPa]
+                </label>
                 <input
+                  type="number"
                   className="form-input"
                   name="appliedFoundationPressure"
                   placeholder="Enter applied pressure"
@@ -421,14 +452,19 @@ function NewCalculationPage() {
           <div className="form-section">
             <div className="soil-layers-header">
               <h2 className="form-section-title">Soil Layers</h2>
-              
+              <p className="unit-note">
+                You can add up to 3 layers. Each layer must connect to the next
+                one, for example: 0–3 m, 3–7 m, 7–10 m.
+              </p>
             </div>
 
             <div className="soil-layers-list">
               {formData.soil_layers.map((layer, index) => (
                 <div key={index} className="soil-layer-card">
                   <div className="soil-layer-top">
-                    <h3 className="soil-layer-title">Layer {layer.layer_number}</h3>
+                    <h3 className="soil-layer-title">
+                      Layer {layer.layer_number}
+                    </h3>
 
                     {formData.soil_layers.length > 1 && (
                       <button
@@ -445,6 +481,7 @@ function NewCalculationPage() {
                     <div className="form-group">
                       <label className="form-label">Start Depth [m]</label>
                       <input
+                        type="number"
                         className="form-input"
                         name="start_depth"
                         placeholder="Enter start depth"
@@ -456,6 +493,7 @@ function NewCalculationPage() {
                     <div className="form-group">
                       <label className="form-label">End Depth [m]</label>
                       <input
+                        type="number"
                         className="form-input"
                         name="end_depth"
                         placeholder="Enter end depth"
@@ -465,8 +503,11 @@ function NewCalculationPage() {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Unit Weight (γ) [kN/m³]</label>
+                      <label className="form-label">
+                        Unit Weight (γ) [kN/m³]
+                      </label>
                       <input
+                        type="number"
                         className="form-input"
                         name="gamma"
                         placeholder="Enter unit weight"
@@ -478,6 +519,7 @@ function NewCalculationPage() {
                     <div className="form-group">
                       <label className="form-label">Cohesion (c) [kPa]</label>
                       <input
+                        type="number"
                         className="form-input"
                         name="cohesion"
                         placeholder="Enter cohesion"
@@ -487,8 +529,11 @@ function NewCalculationPage() {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Friction Angle (φ) [°]</label>
+                      <label className="form-label">
+                        Friction Angle (φ) [°]
+                      </label>
                       <input
+                        type="number"
                         className="form-input"
                         name="phi"
                         placeholder="Enter friction angle"
@@ -519,13 +564,14 @@ function NewCalculationPage() {
 
           <div className="form-actions">
             <button
-                type="button"
-                className="secondary-button"
-                onClick={addSoilLayer}
-              >
-                Add Soil Layer
+              type="button"
+              className="secondary-button"
+              onClick={addSoilLayer}
+              disabled={formData.soil_layers.length >= 3}
+            >
+              Add Soil Layer
             </button>
-            
+
             <button className="primary-button" onClick={handleCalculate}>
               Calculate
             </button>
@@ -543,9 +589,9 @@ function NewCalculationPage() {
           <FoundationSoilPreview
             footingType={formData.footingType}
             width={formData.width}
-            length= {formData.length}
+            length={formData.length}
             depth={formData.depth}
-            diameter = {formData.diameter}
+            diameter={formData.diameter}
             soilLayers={formData.soil_layers}
           />
         </section>
