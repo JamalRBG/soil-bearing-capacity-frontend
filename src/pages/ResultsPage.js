@@ -49,12 +49,12 @@ function ResultsPage() {
           </div>
 
           <div className="result-item">
-            <span>Selected Layer</span>
+            <span>Selected Critical Layer</span>
             <strong>{resultData.selected_layer_number ?? "N/A"}</strong>
           </div>
 
           <div className="result-item">
-            <span>Recommended Depth</span>
+            <span>Recommended Founding Depth</span>
             <strong>
               {resultData.recommended_foundation_depth !== undefined
                 ? `${resultData.recommended_foundation_depth} m`
