@@ -250,6 +250,21 @@ function NewCalculationPage() {
   return (
     <div className="calculation-page">
       <div className="calculation-container">
+        <header className="home-navbar">
+          <div
+            className="home-logo"
+            onclick={() => navigate("/home")}
+          >
+            SoilBearingPro
+          </div>
+
+          <nav className="home-nav-links">
+            <button onClick={() => navigate("/home")}>Home</button>
+            <button onClick={() => navigate("/history")}>History</button>
+            <button onClick={() => navigate("/profile")}>Profile</button>
+          </nav>
+
+        </header>
         <section className="calculation-hero">
           <div>
             <h1 className="calculation-title">New Calculation</h1>
