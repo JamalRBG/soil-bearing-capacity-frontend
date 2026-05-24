@@ -13,8 +13,11 @@ function AppContent() {
 
   const location = useLocation();
 
-  const hideNavbarRoutes = ["/","/login", "/register","/home","/calculate","/history"];
-  const shouldShowNavbar = !hideNavbarRoutes.includes(location.pathname);
+  const hideNavbarRoutes = ["/", "/login", "/register", "/home", "/calculate", "/history"];
+  
+  const shouldHideNavbar = hideNavbarRoutes.includes(location.pathname) || location.pathname.startsWith("/history/");
+
+  const shouldShowNavbar = !shouldHideNavbar;
   return (
     <>
       {shouldShowNavbar && <Navbar />}
