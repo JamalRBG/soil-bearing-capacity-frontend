@@ -249,8 +249,7 @@ function NewCalculationPage() {
 
   return (
     <div className="calculation-page">
-      <div className="calculation-container">
-        <header className="home-navbar">
+      <header className="home-navbar">
           <div
             className="home-logo"
             onclick={() => navigate("/home")}
@@ -265,6 +264,8 @@ function NewCalculationPage() {
           </nav>
 
         </header>
+      <div className="calculation-container">
+        
         <section className="calculation-hero">
           <div>
             <h1 className="calculation-title">New Calculation</h1>
