@@ -35,7 +35,8 @@ function ResultsPage() {
           </div>
 
           <nav className="home-nav-links">
-            <button onClick={() => navigate("/home")}>Home</button>
+          <button onClick={() => navigate("/home")}>Home</button>
+          <button onClick={() => navigate("/calculate")}>New Calculation</button>
             <button onClick={() => navigate("/history")}>History</button>
             <button onClick={() => {
             localStorage.removeItem("authToken");
