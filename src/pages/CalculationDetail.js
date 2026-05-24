@@ -120,11 +120,11 @@ function CalculationDetail() {
           </p>
 
           <p>
-            <strong>Selected Layer:</strong>{" "}
+            <strong>Selected Critical Layer:</strong>{" "}
             {calculation.selected_layer_number ?? "N/A"}
           </p>
           <p>
-            <strong>Recommended Depth:</strong>{" "}
+            <strong>Recommended Founding Depth:</strong>{" "}
             {calculation.recommended_foundation_depth !== undefined &&
             calculation.recommended_foundation_depth !== null
               ? `${calculation.recommended_foundation_depth} m`
