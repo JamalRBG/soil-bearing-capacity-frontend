@@ -1,3 +1,12 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
 .home-page {
   min-height: 100vh;
   background: #f7f9fc;
@@ -17,6 +26,7 @@
 /* NAVBAR */
 .home-navbar {
   width: 100%;
+  box-sizing: border-box;
   height: 76px;
   padding: 0 64px;
   background: #ffffff;
@@ -24,6 +34,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  overflow: hidden;
 }
 
 .home-logo {
@@ -32,12 +43,14 @@
   color: #102033;
   cursor: pointer;
   letter-spacing: 0.3px;
+  flex-shrink: 0;
 }
 
 .home-nav-links {
   display: flex;
   align-items: center;
   gap: 26px;
+  flex-wrap: wrap;
 }
 
 .home-nav-links button {
@@ -47,6 +60,7 @@
   font-size: 14px;
   cursor: pointer;
   padding: 6px 0;
+  white-space: nowrap;
 }
 
 .home-nav-links button:hover {
@@ -106,6 +120,7 @@
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .home-primary-button {
