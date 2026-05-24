@@ -13,7 +13,7 @@ function AppContent() {
 
   const location = useLocation();
 
-  const hideNavbarRoutes = ["/","/login", "/register","/home"];
+  const hideNavbarRoutes = ["/","/login", "/register","/home","/calculate"];
   const shouldShowNavbar = !hideNavbarRoutes.includes(location.pathname);
   return (
     <>
