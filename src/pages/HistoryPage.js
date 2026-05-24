@@ -40,6 +40,21 @@ function HistoryPage() {
 
   return (
     <div className="history-page">
+      <header className="home-navbar">
+          <div
+            className="home-logo"
+            onclick={() => navigate("/home")}
+          >
+            SoilBearingPro
+          </div>
+
+          <nav className="home-nav-links">
+            <button onClick={() => navigate("/home")}>Home</button>
+            <button onClick={() => navigate("/history")}>History</button>
+            <button onClick={() => navigate("/profile")}>Profile</button>
+          </nav>
+
+        </header>
       <div className="history-container">
 
         {/* HEADER */}
