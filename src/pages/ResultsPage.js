@@ -26,6 +26,26 @@ function ResultsPage() {
 
   return (
     <div className="results-page">
+      <header className="home-navbar">
+          <div
+            className="home-logo"
+            onclick={() => navigate("/home")}
+          >
+            SoilBearingPro
+          </div>
+
+          <nav className="home-nav-links">
+            <button onClick={() => navigate("/home")}>Home</button>
+            <button onClick={() => navigate("/history")}>History</button>
+            <button onClick={() => {
+            localStorage.removeItem("authToken");
+            navigate("/login");
+          }}>
+            Logout
+          </button>
+          </nav>
+
+        </header>
       <div className="results-container">
 
         {/* HEADER */}

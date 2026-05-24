@@ -1,3 +1,44 @@
+/* NAVBAR */
+
+.home-navbar {
+  width: 100%;
+  box-sizing: border-box;
+  height: 76px;
+  padding: 0 32px;
+  margin-bottom: 32px;
+  background: #ffffff;
+  border: 1px solid #dbe7ff;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #102033;
+  cursor: pointer;
+}
+
+.home-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.home-nav-links button {
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.home-nav-links button:hover {
+  color: #2563eb;
+}
+
 .results-page {
   min-height: 100vh;
   background: #f8fafc;
