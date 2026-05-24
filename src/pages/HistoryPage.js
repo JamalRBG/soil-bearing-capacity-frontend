@@ -51,7 +51,12 @@ function HistoryPage() {
           <nav className="home-nav-links">
           <button onClick={() => navigate("/home")}>Home</button>
           <button onClick={() => navigate("/calculate")}>New Calculation</button>
-          <button onClick={() => navigate("/profile")}>Profile</button>
+          <button onClick={() => {
+            localStorage.removeItem("authToken");
+            navigate("/login");
+          }}>
+            Logout
+          </button>
           </nav>
 
         </header>
