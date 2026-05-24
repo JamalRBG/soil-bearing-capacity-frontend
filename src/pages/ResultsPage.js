@@ -20,6 +20,10 @@ function ResultsPage() {
 
   const isSafe = resultData.builtDecision === "Safe to build";
 
+  const handleViewDetails = (id) => {
+    navigate(`/history/${id}`);
+  };
+
   return (
     <div className="results-page">
       <div className="results-container">
@@ -78,6 +82,13 @@ function ResultsPage() {
             onClick={() => navigate("/history")}
           >
             View History
+          </button>
+
+          <button
+            className="secondary-outline-button"
+            onClick={() => handleViewDetails(resultData.id)}
+          >
+            View Detailed Results
           </button>
         </div>
 
